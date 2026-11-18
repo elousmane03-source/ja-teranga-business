@@ -1,0 +1,47 @@
+:root{--vert:#0E9F6E;--vert-f:#067a54;--nuit:#062A20;--nuit2:#0b3a2d;--or:#FFC93C;--rouge:#E5484D;--fond:#F6F8F5;--carte:#fff;--texte:#14231d;--gris:#64748b;--bord:#e3e8e4;--r:16px;--ombre:0 8px 30px rgba(6,42,32,.08)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--vert-f)}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.8em 1.4em;font-weight:700;cursor:pointer;text-decoration:none;background:var(--vert);color:#fff;transition:transform .15s,box-shadow .2s,background .2s;box-shadow:0 6px 18px rgba(14,159,110,.25)}
+.btn:hover{transform:translateY(-2px);background:var(--vert-f)}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:#fff;color:var(--nuit);box-shadow:inset 0 0 0 1.5px var(--bord)}
+.btn.sec:hover{background:#f1f5f2}
+.btn.or{background:var(--or);color:var(--nuit);box-shadow:0 6px 18px rgba(255,201,60,.35)}
+.btn.danger{background:#fff;color:var(--rouge);box-shadow:inset 0 0 0 1.5px #f5c2c4}
+.btn.petit{padding:.5em .9em;font-size:.88rem}
+.btn.wave{background:#1DC8FF;color:#03263a;box-shadow:0 6px 18px rgba(29,200,255,.3)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.champ{display:block;margin:0 0 14px}
+.champ>span{display:block;font-size:.85rem;font-weight:600;margin-bottom:5px;color:#334155}
+.champ small{display:block;color:var(--gris);font-size:.78rem;margin-top:4px}
+input[type=text],input[type=email],input[type=tel],input[type=password],input[type=number],input[type=url],select,textarea{width:100%;padding:.75em .9em;border:1.5px solid var(--bord);border-radius:12px;background:#fff;outline:none;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--vert);box-shadow:0 0 0 4px rgba(14,159,110,.12)}
+textarea{min-height:90px;resize:vertical}
+.carte{background:var(--carte);border-radius:var(--r);box-shadow:var(--ombre);padding:20px}
+.erreur{background:#fff1f1;color:#b42318;border-radius:12px;padding:.7em 1em;font-size:.9rem;margin:0 0 12px}
+.ok{background:#ecfdf3;color:#05603a;border-radius:12px;padding:.7em 1em;font-size:.9rem;margin:0 0 12px}
+.info{background:#fff8e1;color:#7a5200;border-radius:12px;padding:.7em 1em;font-size:.9rem;margin:0 0 12px}
+.cache{display:none!important}
+.puce{display:inline-block;padding:.2em .7em;border-radius:999px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.p-a_verifier{background:#fff4d6;color:#8a5a00}.p-paiement_recu{background:#dcfce7;color:#166534}.p-expediee{background:#dbeafe;color:#1e40af}.p-livree{background:#e0e7ff;color:#3730a3}.p-annulee{background:#fee2e2;color:#991b1b}
+.p-essai{background:#fff4d6;color:#8a5a00}.p-actif{background:#dcfce7;color:#166534}.p-expire,.p-suspendu{background:#fee2e2;color:#991b1b}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--nuit);color:#fff;padding:.75em 1.2em;border-radius:999px;font-weight:600;opacity:0;transition:.25s;z-index:999;pointer-events:none;max-width:90vw;text-align:center}
+.toast.vu{opacity:1;transform:translateX(-50%) translateY(0)}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(560px,94vw);width:100%;box-shadow:0 30px 80px rgba(0,0,0,.3);margin:auto}
+dialog::backdrop{background:rgba(6,42,32,.55);backdrop-filter:blur(3px)}
+.dlg-tete{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--bord);position:sticky;top:0;background:#fff;z-index:2}
+.dlg-tete h3{margin:0;font-size:1.1rem}
+.dlg-corps{padding:20px;max-height:72vh;overflow:auto}
+.dlg-pied{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--bord);background:#fff}
+.x{border:0;background:#f1f5f2;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+@keyframes monte{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.anim{animation:monte .5s cubic-bezier(.2,.8,.2,1) both}
+
+.nm{display:inline-flex;flex-direction:column;line-height:1.05;white-space:nowrap}
+.nm b,.nm em{display:block;font-size:.62em;letter-spacing:.2em;font-style:normal;font-weight:800;color:var(--or);margin-top:2px}
+.nav .btn,.haut .btn{white-space:nowrap}

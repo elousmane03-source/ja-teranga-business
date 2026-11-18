@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITRE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="theme-color" content="{{COULEUR}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{TITRE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:image" content="{{IMAGE}}">
+<meta property="og:url" content="{{URL}}">
+<link rel="icon" href="/icones/icone-192.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+:root{--c:{{COULEUR}};--c-f:color-mix(in srgb,var(--c) 82%,#000);--c-l:color-mix(in srgb,var(--c) 8%,#fff);--txt:#101828;--gris:#667085;--bord:#EAECF0;--fond:#FAFAF8;--ressort:cubic-bezier(.34,1.56,.64,1);--doux:cubic-bezier(.2,.8,.2,1)}
+body{background:var(--fond);color:var(--txt);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+@keyframes monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+/* ---------- Barre du haut (fixe, sans aucun élément animé derrière le logo) ---------- */
+.barre{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--bord)}
+.barre-in{max-width:1120px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0;flex:1}
+.logo-m{width:40px;height:40px;border-radius:12px;flex:none;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.1rem;overflow:hidden}
+.logo-m img,.hero-logo img{width:100%;height:100%;object-fit:cover}
+.marque b{display:block;font-size:1rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marque small{display:block;color:var(--gris);font-size:.75rem}
+.ic-btn{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--bord);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--txt);flex:none;text-decoration:none}
+.ic-btn svg{width:21px;height:21px}
+.pastille{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--c);color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+.pastille.zero{display:none}
+.pastille.saute{animation:saute .5s var(--ressort)}
+/* ---------- Présentation : bannière statique + logo qui chevauche (rien d'animé derrière le logo) ---------- */
+.hero{background:#fff;border-bottom:1px solid var(--bord)}
+.couv{height:120px;background:linear-gradient(120deg,var(--c) 0%,var(--c-f) 100%)}
+@media(min-width:700px){.couv{height:170px}}
+.hero-in{max-width:1120px;margin:auto;padding:0 16px 22px;display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.hero-logo{width:96px;height:96px;margin-top:-48px;border-radius:24px;flex:none;background:var(--c);color:#fff;display:grid;place-items:center;font-size:2.3rem;font-weight:800;overflow:hidden;box-shadow:0 8px 24px rgba(16,24,40,.16);border:4px solid #fff;animation:pop .5s var(--doux) both}
+@media(min-width:700px){.hero-logo{width:124px;height:124px;margin-top:-62px;border-radius:30px;font-size:3rem}}
+.hero-txt{flex:1;min-width:220px;padding-top:12px}
+.hero h1{font-size:clamp(1.5rem,4.4vw,2.2rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 4px;animation:monte .5s var(--doux) .05s both}
+.hero .slogan{margin:0;color:#344054;font-size:1rem;animation:monte .5s var(--doux) .1s both}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;color:var(--gris);font-size:.85rem;animation:monte .5s var(--doux) .15s both}
+.hero .meta span{display:inline-flex;align-items:center;gap:5px}.hero .meta svg{width:15px;height:15px}
+.hero .desc{margin:10px 0 0;color:var(--gris);font-size:.92rem;max-width:640px;white-space:pre-line;animation:monte .5s var(--doux) .2s both}
+.hero-act{display:flex;gap:10px;flex-wrap:wrap;animation:monte .5s var(--doux) .25s both}
+.hero-act .btn{padding:.7em 1.2em;font-size:.92rem;border-radius:12px;white-space:nowrap}
+.hero-act .btn.prim{background:var(--c);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--c) 30%,transparent)}
+.hero-act .btn.wa-b{background:#fff;color:var(--txt);border:1px solid var(--bord);box-shadow:none;display:inline-flex;align-items:center;gap:8px}
+.hero-act .btn.wa-b svg{width:18px;height:18px;fill:#25D366}
+@media(max-width:620px){.hero-in{gap:4px 14px}.hero-txt{padding-top:10px;min-width:100%}.hero-act{width:100%;margin-top:14px}.hero-act .btn{flex:1;justify-content:center}}
+/* ---------- Garanties ---------- */
+.confiance{max-width:1120px;margin:18px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;animation:monte .6s var(--doux) .35s both}
+.gar{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--bord);border-radius:14px;padding:12px 14px}
+.gar .ic{width:38px;height:38px;border-radius:10px;background:var(--c-l);color:var(--c-f);display:grid;place-items:center;flex:none}
+.gar .ic svg{width:20px;height:20px}
+.gar b{display:block;font-size:.88rem}.gar span{display:block;font-size:.8rem;color:var(--gris);line-height:1.35}
+.gar.auto .ic{background:#E0F7FF;color:#036C96}
+@media(max-width:620px){.confiance{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}.confiance::-webkit-scrollbar{display:none}.gar{flex:0 0 78%;scroll-snap-align:start}}
+main{max-width:1120px;margin:auto;padding:26px 16px 40px}
+body.a-panier .pied-bas{padding-bottom:110px}
+/* ---------- Titre + recherche + tri ---------- */
+.tete-sec{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;scroll-margin-top:80px}
+.tete-sec h2{font-size:1.35rem;letter-spacing:-.02em;margin:0}.tete-sec h2 small{color:var(--gris);font-weight:600;font-size:.85rem;margin-left:6px}
+.outils{display:flex;gap:8px;flex:1;justify-content:flex-end;min-width:260px}
+.recherche{flex:1 1 auto;min-width:0;max-width:340px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--bord);border-radius:12px;padding:0 12px}
+.recherche svg{width:18px;height:18px;color:var(--gris);flex:none}
+.recherche input{border:0!important;outline:0;box-shadow:none!important;background:transparent;padding:.7em 0!important;font:inherit;font-size:.92rem;width:100%;min-width:0}
+.recherche:focus-within{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 15%,transparent)}
+#tri{width:auto;flex:none;max-width:44%;border:1px solid var(--bord);border-radius:12px;background:#fff;padding:0 10px;font:inherit;font-size:.88rem;color:var(--txt);cursor:pointer}
+@media(max-width:620px){.outils{min-width:100%}.recherche{max-width:none}}
+/* ---------- Catégories ---------- */
+.cats{display:flex;gap:8px;overflow:auto;padding:2px 2px 16px;scrollbar-width:none;position:relative}
+.cats::-webkit-scrollbar{display:none}
+.cats .ind{position:absolute;top:2px;height:calc(100% - 18px);border-radius:999px;background:var(--txt);transition:left .4s var(--doux),width .4s var(--doux);z-index:0}
+.cats button{flex:none;border:1px solid var(--bord);background:#fff;border-radius:999px;padding:.5em 1.1em;font-weight:600;font-size:.88rem;color:#344054;cursor:pointer;position:relative;z-index:1;transition:color .25s,border-color .25s,transform .2s}
+.cats button.on{background:transparent;color:#fff;border-color:transparent}
+.cats button:active{transform:scale(.95)}
+/* ---------- Cartes produits ---------- */
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.grille{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1000px){.grille{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.prod{background:#fff;border:1px solid var(--bord);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;opacity:0;transform:translateY(18px);transition:transform .5s var(--doux),box-shadow .3s,opacity .5s var(--doux),border-color .3s}
+.prod.vu{opacity:1;transform:none}
+.prod.sort{opacity:0;transform:scale(.97);transition:transform .2s,opacity .2s}
+@media(hover:hover){.prod.vu:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(16,24,40,.10);border-color:transparent}.prod.vu:hover .ph i{transform:scale(1.05)}}
+.prod.vu:active{transform:scale(.985);transition-duration:.12s}
+.prod .ph{aspect-ratio:1;position:relative;overflow:hidden;background:linear-gradient(100deg,#F2F4F7 30%,#FAFAFB 50%,#F2F4F7 70%);background-size:300% 100%;animation:brille 1.3s linear infinite}
+.prod .ph.charge{animation:none;background:#F2F4F7}
+.prod .ph i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .5s,transform .7s var(--doux)}
+.prod .ph.charge i{opacity:1}
+@keyframes brille{from{background-position:100% 0}to{background-position:-100% 0}}
+.prod .etq{position:absolute;bottom:8px;left:8px;z-index:2;background:rgba(16,24,40,.78);color:#fff;font-size:.7rem;font-weight:700;border-radius:8px;padding:.3em .6em;backdrop-filter:blur(4px)}
+.prod .promo{position:absolute;top:8px;left:8px;z-index:2;background:#D92D20;color:#fff;font-size:.72rem;font-weight:800;border-radius:8px;padding:.28em .55em}
+.prod .co{padding:11px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prod .cat-p{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);font-weight:700}
+.prod h3{font-size:.93rem;margin:0;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.prix{font-weight:800;color:var(--txt);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:1rem}
+.prix s{color:#98A2B3;font-weight:500;font-size:.8em;white-space:nowrap}
+.act-p{display:flex;gap:6px;margin-top:8px}.act-p .btn{margin-top:0!important;flex:1;min-width:0;padding-left:.4em;padding-right:.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aj-p{flex:none;width:40px;border-radius:10px;border:1px solid var(--bord);background:#fff;color:var(--c-f);display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ressort),background .2s}
+.aj-p svg{width:20px;height:20px}.aj-p:active{transform:scale(.9)}@media(hover:hover){.aj-p:hover{background:var(--c-l)}}
+@media(max-width:420px){.prod .act-p .btn{font-size:.78rem;padding:.6em .3em;letter-spacing:-.01em}.aj-p{width:36px}.pb-l{display:none}}
+.aj-p.ok{background:var(--c);color:#fff;border-color:var(--c)}
+.prod .btn{margin-top:8px;padding:.62em .8em;font-size:.86rem;background:var(--c);color:#fff;box-shadow:none;border-radius:10px;width:100%}
+.prod .btn:focus:not(:focus-visible){outline:none}.prod .btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prod .btn:disabled{background:#F2F4F7;color:#98A2B3}
+.btn.aimant{transition:transform .25s var(--ressort),box-shadow .25s,background .2s}
+@media(hover:hover){.btn.aimant:hover{transform:scale(1.02)}}
+.btn.aimant:active{transform:scale(.96)}
+.vide{text-align:center;color:var(--gris);padding:50px 10px}
+/* ---------- Barre panier + WhatsApp ---------- */
+.panier-btn{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;width:min(560px,calc(100% - 28px));background:var(--txt);color:#fff;border:0;border-radius:16px;padding:12px 12px 12px 18px;font:inherit;font-weight:700;box-shadow:0 16px 40px rgba(16,24,40,.28);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;transform:translate(-50%,140%);transition:transform .45s var(--ressort)}
+.panier-btn.vu{transform:translate(-50%,0)}
+.panier-btn.saute{animation:sauteB .5s var(--ressort)}
+@keyframes sauteB{0%,100%{transform:translate(-50%,0) scale(1)}40%{transform:translate(-50%,0) scale(1.04)}}
+@keyframes saute{0%{transform:scale(1)}35%{transform:scale(1.2)}100%{transform:scale(1)}}
+.panier-btn .pb-g{white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:.92rem}.panier-btn .pb-g svg{width:20px;height:20px}
+.panier-btn .pb-d{background:var(--c);border-radius:11px;padding:.55em .95em;font-size:.9rem;white-space:nowrap}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:29;width:54px;height:54px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(16,24,40,.22);animation:pop .6s var(--ressort) .8s both;transition:bottom .45s var(--ressort)}
+body.a-panier .wa{bottom:calc(86px + env(safe-area-inset-bottom))}
+.wa svg{width:28px;height:28px;fill:#fff}
+.volant{position:fixed;z-index:60;border-radius:14px;background:center/cover;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* ---------- Pied de page ---------- */
+.pied2{background:#fff;border-top:1px solid var(--bord);margin-top:10px}
+.pied-in{max-width:1120px;margin:auto;padding:30px 16px 18px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:22px}
+@media(max-width:760px){.pied-in{grid-template-columns:1fr 1fr}}
+.pied2 h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin:0 0 10px}
+.pied2 p,.pied2 a,.pied2 span{font-size:.88rem;color:#344054;margin:0;line-height:1.55}
+.pied2 a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600}
+.pied2 a svg{width:16px;height:16px;fill:#25D366}
+.pied2 .logo-m{color:#fff;font-size:1.05rem;line-height:1}.pied2 .f-marque{display:flex;gap:10px;align-items:center;margin-bottom:8px}.pied2 .f-marque b{font-size:1.05rem}
+.logos-pay{display:flex;gap:8px}.logos-pay img{width:38px;height:38px;border-radius:9px;border:1px solid var(--bord)}
+.pied-bas{max-width:1120px;margin:auto;padding:14px 16px 26px;border-top:1px solid var(--bord);font-size:.8rem;color:#98A2B3;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between}
+.pied-bas a{color:var(--gris)}
+/* ---------- Feuilles (produit, commande) ---------- */
+dialog.feuille{max-width:560px}
+dialog.feuille[open]{animation:zoom .4s var(--ressort)}
+dialog.feuille[open]::backdrop{animation:fondu .3s ease}
+@keyframes zoom{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){dialog.feuille{margin:auto 0 0;max-width:100vw;border-radius:24px 24px 0 0}dialog.feuille[open]{animation:feuille .45s var(--ressort)}}
+@keyframes feuille{from{transform:translateY(100%)}to{transform:none}}
+dialog.feuille[open] .dlg-corps>*{animation:monte .5s var(--doux) both}
+dialog.feuille[open] .dlg-corps>*:nth-child(2){animation-delay:.06s}dialog.feuille[open] .dlg-corps>*:nth-child(3){animation-delay:.12s}dialog.feuille[open] .dlg-corps>*:nth-child(4){animation-delay:.18s}dialog.feuille[open] .dlg-corps>*:nth-child(5){animation-delay:.24s}
+.galerie{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;background:#f1f1ef;scrollbar-width:none}
+.galerie::-webkit-scrollbar{display:none}
+.galerie img{flex:none;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:center}
+.points{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.points i{width:7px;height:7px;border-radius:99px;background:#d5d9d6;transition:width .3s var(--ressort),background .3s}
+.points i.on{width:20px;background:var(--c)}
+.ligne{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee;animation:monte .4s var(--doux) both}
+.ligne img,.ligne .pi{width:52px;height:52px;border-radius:12px;object-fit:cover;background:#eee;flex:none}
+.ligne .t{flex:1;min-width:0}
+.ligne .t b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qte{display:flex;align-items:center;gap:6px}
+.qte button{width:30px;height:30px;border-radius:50%;border:0;background:#f1f5f2;font-weight:800;cursor:pointer;transition:transform .2s var(--ressort)}
+.qte button:active{transform:scale(.85)}
+.qte b{display:inline-block;min-width:16px;text-align:center}
+.qte b.chg{animation:saute .4s var(--ressort)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;padding:14px 0 4px}
+.etapes{display:flex;align-items:center;gap:6px;margin:-4px 0 14px;font-size:.75rem;font-weight:700;color:#98A2B3;white-space:nowrap}
+.etapes i{flex:1;height:2px;background:var(--bord);border-radius:2px;min-width:8px}
+.etapes span.on{color:var(--c-f)}.etapes span.fait{color:var(--txt)}
+.note-liv{font-size:.82rem;color:var(--gris);margin:4px 0 14px;background:var(--fond);border-radius:12px;padding:10px 12px}
+.dc-btns{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.dc-btns .btn{white-space:nowrap;padding:.85em .6em}
+.recap{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--fond);border:1px solid var(--bord);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:.88rem}
+.recap b{font-size:1rem}.recap button{border:0;background:none;color:var(--c-f);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px}
+.ligne .t small{display:block;color:var(--gris);font-size:.78rem}
+.ligne .sup{border:0;background:none;color:#98A2B3;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;border-radius:8px}.ligne .sup:hover{color:#D92D20;background:#FEF3F2}.ligne .sup svg{width:18px;height:18px}
+.pied-p{display:grid;grid-template-columns:1.25fr 1fr}.pied-p .btn{white-space:nowrap;padding:.85em .6em;font-size:.92rem;display:inline-flex;align-items:center;justify-content:center;gap:6px}.pied-p .btn svg{width:18px;height:18px;flex:none}
+body.a-panier .toast{bottom:calc(92px + env(safe-area-inset-bottom))}.toast{white-space:nowrap}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.mode{border:2px solid #e5e7eb;border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;background:#fff;transition:border-color .2s,box-shadow .2s,transform .25s var(--ressort)}
+.mode:active{transform:scale(.96)}
+.mode input{display:none}
+.mode.on{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 15%,transparent)}
+.mode small{display:block;font-weight:600;color:#0284c7;font-size:.7rem}
+.mode .lg{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}
+img.lg{object-fit:cover;background:#fff;border-radius:8px}.btn img.lg{width:28px;height:28px;flex:none;margin-right:4px}
+.payer{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.payer a{width:100%}
+.btn.om{background:#FF7900;box-shadow:0 6px 18px rgba(255,121,0,.3)}
+.btn.respire{animation:respire 2.2s ease-in-out infinite}
+@keyframes respire{0%,100%{box-shadow:0 6px 18px rgba(29,200,255,.3)}50%{box-shadow:0 6px 30px rgba(29,200,255,.65)}}
+.numero{background:#f7f7f5;border-radius:14px;padding:12px;text-align:center}
+.numero b{font-size:1.3rem;letter-spacing:.04em}
+.auto-info{display:flex;gap:10px;align-items:center;background:#e0f7ff;color:#03506f;border-radius:14px;padding:12px 14px;font-size:.9rem}
+.attente{display:flex;gap:10px;align-items:center;background:#fff8e1;color:#7a5200;border-radius:14px;padding:12px 14px;font-weight:600}
+.sablier{width:22px;height:22px;border:3px solid #f5c453;border-top-color:transparent;border-radius:50%;animation:t 1s linear infinite;flex:none}
+@keyframes t{to{transform:rotate(360deg)}}
+.merci{text-align:center;padding:10px 0}
+.merci svg{width:84px;height:84px;margin:0 auto 10px;display:block}
+.merci circle{fill:#dcfce7;transform-origin:center;animation:pop .6s var(--ressort) both}
+.merci path{fill:none;stroke:#16a34a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:trace .5s ease .35s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+#confettis{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.ferme{max-width:520px;margin:40px auto;text-align:center;animation:monte .7s var(--doux) both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<!--DONNEES-->
+<header class="barre"><div class="barre-in"><a class="marque" href="#"><span id="logo" class="logo-m"></span><span style="min-width:0"><b id="nom"></b><small id="ville-m"></small></span></a><button class="ic-btn" id="panier-haut" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="pastille zero" id="panier-n2">0</span></button></div></header>
+<section class="hero" id="hero"><div class="couv"></div><div class="hero-in"><div class="hero-logo" id="logo2"></div><div class="hero-txt"><h1 id="titre"></h1><p class="slogan" id="slogan"></p><div class="meta" id="meta"></div><p class="desc" id="desc"></p></div><div class="hero-act" id="hero-act"><a class="btn prim" href="#produits">Voir les produits</a><a class="btn wa-b cache" id="hero-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg> Nous écrire</a></div></div></section>
+<div class="confiance" id="bandeau">
+  <div class="gar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Paiement sécurisé</b><span id="b-pay">Wave · Orange Money</span></div></div>
+  <div class="gar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><b>Livraison</b><span id="liv-court"></span></div></div>
+  <div class="gar auto cache" id="b-auto"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Confirmation immédiate</b><span>Paiement Wave vérifié automatiquement</span></div></div>
+  <div class="gar cache" id="b-wa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Service client</b><span>Par appel ou WhatsApp</span></div></div>
+</div>
+<main id="main">
+  <div class="tete-sec" id="produits"><h2>Nos produits<small id="nb"></small></h2><div class="outils"><label class="recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rech" type="search" placeholder="Rechercher…" autocomplete="off"></label><select id="tri" aria-label="Trier"><option value="">Recommandés</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div></div>
+  <div class="cats cache" id="cats"></div>
+  <div class="grille" id="grille"></div>
+  <div class="vide cache" id="vide">Les produits arrivent bientôt. Revenez vite !</div>
+</main>
+<footer class="pied2" id="pied2"><div class="pied-in">
+  <div><div class="f-marque"><span class="logo-m" id="f-logo"></span><b id="f-nom"></b></div><p id="f-slogan"></p></div>
+  <div><h4>Contact</h4><p id="f-contact"></p></div>
+  <div><h4>Paiement</h4><div class="logos-pay" id="f-pay"></div></div>
+  <div><h4>Livraison</h4><p id="f-liv"></p></div>
+</div><div class="pied-bas"><span>© <span id="f-annee"></span> <span id="f-nom2"></span> · Tous droits réservés</span><span class="mention">Boutique créée avec <a href="/">JA TERANGA BUSINESS</a></span></div></footer>
+
+<a class="wa cache" id="wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<button class="panier-btn" id="panier-btn"><span class="pb-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="panier-n">0 article</span></span><span class="pb-d"><span class="pb-l">Voir le panier · </span><span id="panier-total">0 FCFA</span></span></button>
+
+<dialog class="feuille" id="dlg-produit"><div class="dlg-tete"><h3 id="dp-nom"></h3><button class="x" data-ferme>×</button></div>
+  <div class="dlg-corps"><div><div class="galerie" id="dp-gal"></div><div class="points" id="dp-points"></div></div><p class="prix" id="dp-prix" style="font-size:1.3rem;margin:14px 0 6px"></p><p id="dp-statut" class="cache info"></p><p id="dp-desc" style="white-space:pre-line;color:#475569"></p></div>
+  <div class="dlg-pied pied-p"><button class="btn sec aimant" id="dp-ajout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M12 11v5M9.5 13.5h5"/></svg> Ajouter au panier</button><button class="btn aimant" id="dp-cmd" style="background:var(--c)">Commander</button></div>
+</dialog>
+
+<dialog class="feuille" id="dlg-cmd"><div class="dlg-tete"><h3 id="dc-titre">Votre commande</h3><button class="x" data-ferme>×</button></div>
+  <div class="dlg-corps">
+    <div class="etapes" id="etapes"><span data-e="1">1. Panier</span><i></i><span data-e="2">2. Informations</span><i></i><span data-e="3">3. Paiement</span></div>
+    <div id="etape0">
+      <div id="dc-lignes"></div>
+      <div class="total"><span>Sous-total</span><span id="dc-total"></span></div>
+      <p class="note-liv" id="dc-liv"></p>
+      <div class="dc-btns"><button type="button" class="btn sec" id="dc-continuer">Continuer</button><button type="button" class="btn" id="dc-valider" style="background:var(--c)">Valider mon panier</button></div>
+    </div>
+    <div id="etape1" class="cache">
+      <div class="recap" id="dc-recap"></div>
+      <div id="dc-err" class="erreur cache"></div>
+      <form id="form-cmd" autocomplete="on">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <label class="champ"><span>Prénom *</span><input type="text" name="prenom" autocomplete="given-name" required></label>
+          <label class="champ"><span>Nom *</span><input type="text" name="nom" autocomplete="family-name" required></label>
+        </div>
+        <label class="champ"><span>Téléphone *</span><input type="tel" name="telephone" autocomplete="tel" placeholder="77 123 45 67" required></label>
+        <label class="champ"><span>Adresse de livraison *</span><input type="text" name="adresse" autocomplete="street-address" placeholder="Quartier, ville, repère" required></label>
+        <label class="champ"><span>Note (facultatif)</span><input type="text" name="note" placeholder="Couleur, taille, heure de livraison…"></label>
+        <span style="font-size:.85rem;font-weight:600">Moyen de paiement *</span>
+        <div class="modes" id="modes"></div>
+        <button class="btn aimant" type="submit" style="width:100%;background:var(--c)" id="dc-envoyer">Continuer vers le paiement</button>
+      </form>
+    </div>
+    <div id="etape2" class="cache"></div>
+  </div>
+</dialog>
+<canvas id="confettis"></canvas>
+
+<script>
+const D=JSON.parse(document.getElementById("donnees").textContent);
+const $=s=>document.querySelector(s);
+const fcfa=n=>String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const intl=t=>{let d=String(t||"").replace(/\D/g,"");if(d.length===9)d="221"+d;return d};
+const MOINS=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CLE="mb-panier-"+D.slug, CLE_CMD="mb-cmd-"+D.slug;
+const LOGOS={wave:'<img class="lg" src="/icones/logo-wave.png" alt="Wave">',om:'<img class="lg" src="/icones/logo-orange-money.png" alt="Orange Money">'};
+const P=Object.fromEntries((D.produits||[]).map(p=>[p.id,p]));
+const vendable=p=>p.statut==="disponible"||p.statut==="sur_commande";
+let panier=JSON.parse(localStorage.getItem(CLE)||"[]").filter(l=>P[l.id]&&vendable(P[l.id]));
+function sauver(saut){localStorage.setItem(CLE,JSON.stringify(panier));const n=panier.reduce((s,l)=>s+l.qte,0);$("#panier-n").textContent=n+" article"+(n>1?"s":"");$("#panier-total").textContent=fcfa(panier.reduce((s,l)=>s+P[l.id].prix*l.qte,0));
+  const p2=$("#panier-n2");p2.textContent=n;p2.classList.toggle("zero",!n);const b=$("#panier-btn");b.classList.toggle("vu",!!n);document.body.classList.toggle("a-panier",!!n);
+  if(saut&&n){for(const x of[b,p2]){x.classList.remove("saute");void x.offsetWidth;x.classList.add("saute")}}}
+const ETQ={bientot:"Bientôt disponible",sur_commande:"Sur commande",rupture:"Rupture de stock"};
+
+/* ---------- En-tête ---------- */
+document.title=D.nom;
+const ini=esc((D.nom||"?").trim()[0].toUpperCase()),imgLogo=D.logo?'<img src="'+esc(D.logo)+'" alt="">':ini;
+for(const k of["#logo","#logo2","#f-logo"])$(k).innerHTML=imgLogo;
+for(const k of["#nom","#titre","#f-nom","#f-nom2"])$(k).textContent=D.nom;
+$("#slogan").textContent=D.slogan||"";$("#f-slogan").textContent=D.slogan||D.description||"";$("#f-annee").textContent=new Date().getFullYear();
+$("#ville-m").textContent=D.ville?D.ville+", Sénégal":"Boutique en ligne";
+{const nb=(D.produits||[]).filter(vendable).length;$("#meta").innerHTML=(D.ville?'<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'+esc(D.ville)+'</span>':'')+(nb?'<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'+nb+' produit'+(nb>1?'s':'')+' disponible'+(nb>1?'s':'')+'</span>':'')+'<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/></svg>Livraison disponible</span>'}
+const WA_SVG=$("#wa").innerHTML;
+if(D.whatsapp){const u="https://wa.me/"+intl(D.whatsapp)+"?text="+encodeURIComponent("Bonjour "+D.nom+", ");for(const k of["#wa","#hero-wa"]){$(k).href=u;$(k).classList.remove("cache")}$("#b-wa").classList.remove("cache");
+  $("#f-contact").innerHTML='<a href="'+u+'" target="_blank" rel="noopener">'+WA_SVG+' '+esc(D.whatsapp)+'</a>'+(D.ville?'<br><span>'+esc(D.ville)+', Sénégal</span>':'')}
+else $("#f-contact").innerHTML=D.ville?'<span>'+esc(D.ville)+', Sénégal</span>':'<span>—</span>';
+if(D.sansMention)document.querySelector(".mention").remove();
+$("#panier-haut").onclick=()=>{if(panier.length)ouvrirCommande();else{$("#produits").scrollIntoView({behavior:"smooth"});toast("Votre panier est vide")}};
+
+/* ---------- Apparition au défilement ---------- */
+const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){const el=e.target;setTimeout(()=>el.classList.add("vu"),MOINS?0:(k++)*90);io.unobserve(el)}})},{threshold:.08,rootMargin:"0px 0px -30px 0px"});
+function chargerImage(ph){const i=ph.querySelector("i");const u=i.dataset.src;const im=new Image();im.onload=im.onerror=()=>{i.style.backgroundImage="url('"+u.replace(/'/g,"%27")+"')";ph.classList.add("charge")};im.src=u}
+
+if(D.fermee){
+  $("#bandeau").classList.add("cache");$("#hero-act").classList.add("cache");$("#panier-haut").classList.add("cache");
+  $("#main").innerHTML='<div class="ferme carte"><svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 6px"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><h2>Boutique momentanément fermée</h2><p style="color:#64748b">'+esc(D.nom)+' sera bientôt de retour.'+(D.whatsapp?' Vous pouvez la contacter sur WhatsApp.':'')+'</p></div>';
+}else{
+  $("#desc").textContent=D.description||"";
+  const liv=D.livraison||"Livraison disponible. La boutique vous contacte après votre commande pour fixer les frais et le délai de livraison.";
+  $("#liv-court").textContent=liv.split(/[.\n]/)[0].slice(0,70);$("#f-liv").textContent=liv;
+  $("#dc-liv").textContent=liv+" Vous payez maintenant le prix des produits.";
+  const modes=[D.paiement.wave.actif&&"Wave",D.paiement.om.actif&&"Orange Money"].filter(Boolean);
+  $("#b-pay").textContent=modes.join(" · ")||"Paiement à convenir";
+  $("#f-pay").innerHTML=(D.paiement.wave.actif?'<img src="/icones/logo-wave.png" alt="Wave" title="Wave">':'')+(D.paiement.om.actif?'<img src="/icones/logo-orange-money.png" alt="Orange Money" title="Orange Money">':'')||'<span>À convenir</span>';
+  if(D.paiement.wave.auto)$("#b-auto").classList.remove("cache");
+  const cats=[...new Set(D.produits.map(p=>p.categorie).filter(Boolean))];
+  let cat="";
+  if(cats.length>1){
+    const zc=$("#cats");zc.classList.remove("cache");
+    zc.innerHTML='<span class="ind"></span>'+['<button class="on" data-c="">Tout</button>',...cats.map(c=>'<button data-c="'+esc(c)+'">'+esc(c)+'</button>')].join("");
+    const placer=()=>{const b=zc.querySelector("button.on"),ind=zc.querySelector(".ind");ind.style.left=b.offsetLeft+"px";ind.style.width=b.offsetWidth+"px"};
+    requestAnimationFrame(placer);addEventListener("resize",placer);
+    zc.onclick=e=>{const b=e.target.closest("button");if(!b||b.classList.contains("on"))return;cat=b.dataset.c;zc.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));placer();b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+      const cartes=[...$("#grille").children];cartes.forEach(c=>c.classList.add("sort"));setTimeout(afficher,MOINS?0:200)};
+  }
+  const norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  let q="",tri="";
+  $("#rech").oninput=e=>{q=norm(e.target.value.trim());clearTimeout(afficher._t);afficher._t=setTimeout(afficher,120)};
+  $("#tri").onchange=e=>{tri=e.target.value;afficher()};
+  function afficher(){
+    let liste=D.produits.filter(p=>(!cat||p.categorie===cat)&&(!q||norm(p.nom+" "+(p.categorie||"")+" "+(p.description||"")).includes(q)));
+    liste=liste.slice().sort((a,b)=>(vendable(b)-vendable(a))||(tri==="asc"?a.prix-b.prix:tri==="desc"?b.prix-a.prix:0));
+    $("#nb").textContent=liste.length?liste.length+" article"+(liste.length>1?"s":""):"";
+    $("#vide").textContent=q?"Aucun produit ne correspond à votre recherche.":"Les produits arrivent bientôt. Revenez vite !";
+    $("#vide").classList.toggle("cache",!!liste.length);
+    $("#grille").innerHTML=liste.map(p=>{const pc=p.prixBarre&&p.prixBarre>p.prix?Math.round((1-p.prix/p.prixBarre)*100):0;return '<article class="prod" data-id="'+p.id+'"><div class="ph"><i data-src="'+esc(p.photos[0]||"/icones/vide.png")+'"></i>'+(ETQ[p.statut]?'<span class="etq">'+ETQ[p.statut]+'</span>':'')+(pc>=5?'<span class="promo">-'+pc+'%</span>':'')+'</div><div class="co">'+(p.categorie&&cats.length>1?'<span class="cat-p">'+esc(p.categorie)+'</span>':'')+'<h3>'+esc(p.nom)+'</h3><div class="prix">'+fcfa(p.prix)+(p.prixBarre?'<s>'+fcfa(p.prixBarre)+'</s>':'')+'</div>'+(vendable(p)?'<div class="act-p"><button class="btn aimant" data-cmd>Commander</button><button class="aj-p" data-aj aria-label="Ajouter au panier" title="Ajouter au panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M12 11v5M9.5 13.5h5"/></svg></button></div>':'<button class="btn" disabled>'+ETQ[p.statut]+'</button>')+'</div></article>'}).join("");
+    [...$("#grille").children].forEach(el=>{chargerImage(el.querySelector(".ph"));io.observe(el)});
+  }
+  afficher();
+  $("#grille").onclick=e=>{const a=e.target.closest(".prod");if(!a)return;if(e.target.closest("[data-cmd]")){envolerVersPanier(a);commanderDirect(a.dataset.id);return}
+    const aj=e.target.closest("[data-aj]");if(aj){envolerVersPanier(a);ajouter(a.dataset.id);toast("Ajouté au panier");aj.classList.add("ok");setTimeout(()=>aj.classList.remove("ok"),900);return}ouvrirProduit(a.dataset.id)};
+  $("#modes").innerHTML=(D.paiement.wave.actif?'<label class="mode"><input type="radio" name="mode" value="wave">'+LOGOS.wave+'<span>Wave'+(D.paiement.wave.auto?'<small>⚡ confirmé automatiquement</small>':'')+'</span></label>':'')+(D.paiement.om.actif?'<label class="mode"><input type="radio" name="mode" value="om">'+LOGOS.om+'Orange Money</label>':'');
+  $("#modes").onchange=()=>$("#modes").querySelectorAll(".mode").forEach(m=>m.classList.toggle("on",m.querySelector("input").checked));
+  const r=$("#modes").querySelector("input");if(r&&$("#modes").querySelectorAll("input").length===1){r.checked=true;$("#modes").onchange()}
+  sauver();
+  const enCours=JSON.parse(localStorage.getItem(CLE_CMD)||"null");
+  if(enCours&&Date.now()-enCours.t<3*86400000)setTimeout(()=>{etape2(enCours);$("#dlg-cmd").showModal()},500);
+  if(/paiement=(ok|echec)/.test(location.search))history.replaceState(null,"",location.pathname);
+}
+
+/* ---------- Effet « aimant » sur les boutons (ordinateur) ---------- */
+if(matchMedia("(hover:hover)").matches&&!MOINS){
+  document.addEventListener("pointermove",e=>{const b=e.target.closest&&e.target.closest(".btn.aimant");document.querySelectorAll(".btn.aimant[data-aim]").forEach(x=>{if(x!==b){x.style.transform="";delete x.dataset.aim}});if(!b||b.disabled)return;const r=b.getBoundingClientRect();const dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;b.dataset.aim=1;b.style.transform="translate("+(dx*6).toFixed(1)+"px,"+(dy*5).toFixed(1)+"px) scale(1.03)"});
+}
+/* ---------- Le produit « s'envole » vers le panier ---------- */
+function envolerVersPanier(carte){
+  if(MOINS)return;const src=carte.querySelector(".ph"),cible=$("#panier-btn");if(!src)return;
+  const a=src.getBoundingClientRect();const v=document.createElement("div");v.className="volant";v.style.cssText+="left:"+a.left+"px;top:"+a.top+"px;width:"+a.width+"px;height:"+a.height+"px;background-image:"+(src.querySelector("i").style.backgroundImage||"none");document.body.append(v);
+  const b=cible.classList.contains("vu")?cible.getBoundingClientRect():$("#panier-haut").getBoundingClientRect();
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+  v.animate([{transform:"translate(0,0) scale(1)",opacity:1,borderRadius:"14px"},{transform:"translate("+dx*.5+"px,"+(dy*.5-80)+"px) scale(.5)",opacity:.9,offset:.5},{transform:"translate("+dx+"px,"+dy+"px) scale(.08)",opacity:.3,borderRadius:"50%"}],{duration:700,easing:"cubic-bezier(.5,0,.6,1)"}).onfinish=()=>v.remove();
+}
+
+document.querySelectorAll("[data-ferme]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+
+let courant;
+function ouvrirProduit(id){
+  const p=P[id];courant=id;
+  $("#dp-nom").textContent=p.nom;
+  const ph=p.photos.length?p.photos:["/icones/vide.png"];
+  $("#dp-gal").innerHTML=ph.map(u=>'<img src="'+esc(u)+'" alt="">').join("");
+  $("#dp-points").innerHTML=ph.length>1?ph.map((_,i)=>'<i class="'+(i?"":"on")+'"></i>').join(""):"";
+  $("#dp-gal").onscroll=()=>{const i=Math.round($("#dp-gal").scrollLeft/$("#dp-gal").clientWidth);$("#dp-points").querySelectorAll("i").forEach((x,k)=>x.classList.toggle("on",k===i))};
+  $("#dp-prix").innerHTML=fcfa(p.prix)+(p.prixBarre?' <s style="color:#94a3b8;font-weight:500;font-size:.8em">'+fcfa(p.prixBarre)+'</s>':'');
+  $("#dp-desc").textContent=p.description||"";
+  $("#dp-statut").textContent=ETQ[p.statut]||"";$("#dp-statut").classList.toggle("cache",!ETQ[p.statut]);
+  $("#dp-ajout").disabled=$("#dp-cmd").disabled=!vendable(p);
+  $("#dlg-produit").showModal();$("#dp-gal").scrollLeft=0;
+}
+function ajouter(id){const l=panier.find(x=>x.id===id);if(l)l.qte=Math.min(50,l.qte+1);else panier.push({id,qte:1});sauver(true)}
+$("#dp-ajout").onclick=()=>{ajouter(courant);$("#dlg-produit").close();toast("Ajouté au panier")};
+$("#dp-cmd").onclick=()=>{$("#dlg-produit").close();commanderDirect(courant)};
+function commanderDirect(id){if(!panier.some(l=>l.id===id))ajouter(id);setTimeout(()=>ouvrirCommande(true),MOINS?0:350)}
+$("#panier-btn").onclick=()=>ouvrirCommande();
+function lignes(){
+  $("#dc-lignes").innerHTML=panier.map((l,i)=>{const p=P[l.id];return '<div class="ligne" style="animation-delay:'+i*.05+'s">'+(p.photos[0]?'<img src="'+esc(p.photos[0])+'" alt="">':'<div class="pi"></div>')+'<div class="t"><b>'+esc(p.nom)+'</b><small>'+fcfa(p.prix)+' / unité</small><span class="prix">'+fcfa(p.prix*l.qte)+'</span></div><div class="qte"><button data-m="'+l.id+'" aria-label="Moins">−</button><b data-q="'+l.id+'">'+l.qte+'</b><button data-p="'+l.id+'" aria-label="Plus">+</button></div><button class="sup" data-s="'+l.id+'" aria-label="Retirer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>'}).join("");
+  $("#dc-total").textContent=fcfa(panier.reduce((s,l)=>s+P[l.id].prix*l.qte,0));
+}
+$("#dc-lignes").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.s){panier=panier.filter(x=>x.id!==b.dataset.s);sauver();if(!panier.length){$("#dlg-cmd").close();toast("Panier vide");return}lignes();return}
+  const idp=b.dataset.m||b.dataset.p;const l=panier.find(x=>x.id===idp);if(b.dataset.p)l.qte=Math.min(50,l.qte+1);else{l.qte--;if(!l.qte)panier=panier.filter(x=>x!==l)}sauver();if(!panier.length){$("#dlg-cmd").close();return}
+  const q=$('[data-q="'+idp+'"]');if(q&&l.qte){q.textContent=l.qte;q.classList.remove("chg");void q.offsetWidth;q.classList.add("chg");q.closest(".ligne").querySelector(".prix").textContent=fcfa(P[idp].prix*l.qte);$("#dc-total").textContent=fcfa(panier.reduce((s,x)=>s+P[x.id].prix*x.qte,0))}else lignes()};
+function etape(n){$("#etape0").classList.toggle("cache",n!==1);$("#etape1").classList.toggle("cache",n!==2);$("#etape2").classList.toggle("cache",n!==3);
+  $("#etapes").querySelectorAll("span").forEach(x=>{const k=+x.dataset.e;x.classList.toggle("on",k===n);x.classList.toggle("fait",k<n)});
+  $("#dc-titre").textContent=n===1?"Mon panier":n===2?"Vos informations":$("#dc-titre").textContent;$("#dlg-cmd .dlg-corps").scrollTop=0}
+function recap(){const n=panier.reduce((s,l)=>s+l.qte,0);$("#dc-recap").innerHTML='<span>'+n+' article'+(n>1?'s':'')+' · <b>'+fcfa(panier.reduce((s,l)=>s+P[l.id].prix*l.qte,0))+'</b></span><button type="button" id="dc-modifier">Modifier</button>';$("#dc-modifier").onclick=()=>{lignes();etape(1)}}
+function ouvrirCommande(direct){
+  if(!panier.length)return;
+  const sv=JSON.parse(localStorage.getItem("mb-client")||"{}");const f=$("#form-cmd");for(const k of["prenom","nom","telephone","adresse"])if(sv[k]&&!f[k].value)f[k].value=sv[k];
+  $("#dc-err").classList.add("cache");lignes();
+  if(direct===true){recap();etape(2)}else etape(1);
+  if(!$("#dlg-cmd").open)$("#dlg-cmd").showModal();
+}
+$("#dc-continuer").onclick=()=>$("#dlg-cmd").close();
+$("#dc-valider").onclick=()=>{recap();etape(2)};
+$("#form-cmd").onsubmit=async e=>{
+  e.preventDefault();const f=e.target,err=$("#dc-err");err.classList.add("cache");
+  const corps={prenom:f.prenom.value,nom:f.nom.value,telephone:f.telephone.value,adresse:f.adresse.value,note:f.note.value,mode:(f.querySelector("[name=mode]:checked")||{}).value,articles:panier};
+  if(!corps.mode){err.textContent="Choisissez Wave ou Orange Money.";err.classList.remove("cache");$("#modes").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:300});return}
+  const b=$("#dc-envoyer");b.disabled=true;b.textContent="Envoi…";
+  try{
+    const r=await fetch("/api/b/"+D.slug+"/commandes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corps)});
+    const j=await r.json();if(!r.ok)throw new Error(j.erreur||"Erreur");
+    localStorage.setItem("mb-client",JSON.stringify({prenom:corps.prenom,nom:corps.nom,telephone:corps.telephone,adresse:corps.adresse}));
+    const recap=panier.map(l=>l.qte+" × "+P[l.id].nom).join(", ");
+    const c={...j.commande,cle:corps.mode,recap,client:corps.prenom+" "+corps.nom,t:Date.now()};
+    localStorage.setItem(CLE_CMD,JSON.stringify(c));panier=[];sauver();etape2(c);
+  }catch(x){err.textContent=x.message;err.classList.remove("cache")}
+  finally{b.disabled=false;b.textContent="Continuer vers le paiement"}
+};
+function lienManuel(c){
+  const conf=D.paiement[c.cle];let l=conf.lien||"";
+  if(l&&/pay\.wave\.com\/m\//.test(l)){try{const u=new URL(l);u.searchParams.set("amount",c.total);l=u.toString()}catch{}}
+  return l;
+}
+let minuteur;
+function etape2(c){
+  const z=$("#etape2");$("#dc-titre").textContent="Commande "+c.numero;etape(3);
+  const nomMode=c.cle==="wave"?"Wave":"Orange Money";
+  const wa=D.whatsapp?"https://wa.me/"+intl(D.whatsapp)+"?text="+encodeURIComponent("Bonjour "+D.nom+", j'ai passé la commande "+c.numero+" ("+fcfa(c.total)+") par "+nomMode+".\nProduits : "+c.recap+"\nNom : "+c.client):"";
+  let pay;
+  if(c.auto&&c.lienWave){
+    pay='<div class="payer"><a class="btn wave respire" href="'+esc(c.lienWave)+'" rel="noopener">'+LOGOS.wave+' Payer '+fcfa(c.total)+' avec Wave</a></div><div class="auto-info">⚡ <span>Paiement sécurisé par Wave : votre commande est <b>confirmée automatiquement</b> dès que le paiement est fait.</span></div>';
+  }else{
+    const lien=lienManuel(c);
+    pay='<div class="payer">'+(lien?'<a class="btn '+(c.cle==="wave"?"wave respire":"om")+'" href="'+esc(lien)+'" target="_blank" rel="noopener">'+LOGOS[c.cle]+' Payer '+fcfa(c.total)+' avec '+nomMode+'</a>':'')+
+    (D.paiement.numero?'<div class="numero">'+(lien?'Ou envoyez':'Envoyez')+' <b>'+fcfa(c.total)+'</b> par '+nomMode+' au<br><b>'+esc(D.paiement.numero)+'</b>'+(D.paiement.titulaire?'<br><small>'+esc(D.paiement.titulaire)+'</small>':'')+'<br><button class="btn sec petit" style="margin-top:8px" id="copier">Copier le numéro</button></div>':'')+'</div>';
+  }
+  z.innerHTML='<p id="consigne" style="margin-top:0">Payez <b>'+fcfa(c.total)+'</b> par '+nomMode+' pour valider votre commande.</p>'+pay+
+    '<div id="etat" style="margin-top:12px"><div class="attente"><span class="sablier"></span><span>'+(c.auto?"En attente de la confirmation de Wave…":"En attente de votre paiement. La boutique vérifie la réception puis confirme votre commande ici.")+'</span></div></div>'+
+    (wa&&!c.auto?'<a class="btn sec" style="width:100%;margin-top:12px" href="'+wa+'%0AJe%20vous%20envoie%20la%20capture%20du%20paiement." target="_blank" rel="noopener">Envoyer la capture du paiement sur WhatsApp</a>':'')+
+    '<p id="garder" style="font-size:.8rem;color:#94a3b8;text-align:center;margin:12px 0 0">Gardez cette page ouverte ou revenez plus tard : le statut se met à jour tout seul.</p>';
+  const cp=$("#copier");if(cp)cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(D.paiement.numero.replace(/\s/g,""));toast("Numéro copié")};
+  clearInterval(minuteur);const v=()=>verifier(c);v();minuteur=setInterval(v,c.auto?5000:10000);
+}
+async function verifier(c){
+  try{
+    const r=await fetch("/api/b/"+D.slug+"/commandes/statut",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:c.id,jeton:c.jeton})});
+    const j=await r.json();if(!r.ok){if(r.status===404){localStorage.removeItem(CLE_CMD);clearInterval(minuteur)}return}
+    const z=$("#etat");if(!z)return;
+    if(["paiement_recu","expediee","livree"].includes(j.statut)){
+      clearInterval(minuteur);localStorage.removeItem(CLE_CMD);
+      document.querySelectorAll(".payer,.auto-info").forEach(x=>x.remove());
+      ["#garder","#consigne"].forEach(k=>{const e=$(k);if(e)e.remove()});
+      z.innerHTML='<div class="merci"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40"/><path d="M25 43l11 11 23-24"/></svg><h3>Paiement reçu, merci !</h3><p style="color:#64748b">'+(j.payeAuto?"Wave a confirmé votre paiement. ":esc(D.nom)+" a confirmé votre paiement. ")+'Votre commande '+esc(c.numero)+' est en préparation'+(j.statut==="expediee"?" et a été expédiée":j.statut==="livree"?" et a été livrée":"")+'.</p></div>';
+      confettis();
+    }else if(j.statut==="annulee"){
+      clearInterval(minuteur);localStorage.removeItem(CLE_CMD);document.querySelectorAll(".payer,.auto-info").forEach(x=>x.remove());
+      z.innerHTML='<div class="erreur">Commande non validée par la boutique. Contactez-la sur WhatsApp si vous pensez qu\'il s\'agit d\'une erreur.</div>';
+    }else if(j.expire&&c.auto){
+      c.auto=false;c.lienWave="";localStorage.setItem(CLE_CMD,JSON.stringify(c));etape2(c);toast("Le lien Wave a expiré : payez au numéro de la boutique");
+    }
+  }catch{}
+}
+$("#dlg-cmd").addEventListener("close",()=>clearInterval(minuteur));
+/* ---------- Confettis (sans bibliothèque) ---------- */
+function confettis(){
+  if(MOINS)return;const cv=$("#confettis"),x=cv.getContext("2d");cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;x.scale(devicePixelRatio,devicePixelRatio);
+  const coul=[getComputedStyle(document.documentElement).getPropertyValue("--c").trim()||"#0E9F6E","#FFC93C","#1DC8FF","#FF7900","#ffffff","#E5484D"];
+  const ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:coul[Math.floor(Math.random()*coul.length)],a:Math.random()*6,va:(Math.random()-.5)*.3}));
+  let n=0;(function f(){x.clearRect(0,0,innerWidth,innerHeight);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++n<170)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})();
+}
+function toast(t){let e=$(".toast");if(!e){e=document.createElement("div");e.className="toast";document.body.append(e)}e.textContent=t;e.classList.add("vu");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("vu"),2200)}
+</script>
+</body>
+</html>

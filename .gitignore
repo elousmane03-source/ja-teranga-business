@@ -1,0 +1,11 @@
+node_modules/
+data/
+uploads/
+*.json.tmp
+*.tmp
+.env
+.env.*
+.cle-chiffrement
+db.json
+alertes-en-attente.json
+.DS_Store

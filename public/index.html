@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JA TERANGA BUSINESS — Votre boutique en ligne en 5 minutes</title>
+<meta name="description" content="Créez votre boutique en ligne au Sénégal : vos produits, commandes, paiement Wave et Orange Money, alertes e-mail. 3 jours d'essai gratuit, puis formules STARTER 2 500, BUSINESS 5 000 ou PREMIUM 8 500 FCFA par mois.">
+<meta name="theme-color" content="#062A20">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icones/icone-192.png">
+<link rel="apple-touch-icon" href="/icones/icone-180.png">
+<meta property="og:title" content="JA TERANGA BUSINESS — Votre boutique en ligne en 5 minutes">
+<meta property="og:description" content="Vos produits, vos commandes, paiement Wave et Orange Money. 3 jours gratuits, puis dès 2 500 FCFA/mois.">
+<meta property="og:image" content="/icones/partage.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(6,42,32,.92);backdrop-filter:blur(10px);color:#fff}
+.nav .in{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none}
+.logo img{width:36px;height:36px;border-radius:10px}
+
+.nav .liens{display:flex;gap:10px;align-items:center}
+.nav .liens a.l{color:#d6efe5;text-decoration:none;font-weight:600;padding:.4em .6em}
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#13785a 0,transparent 60%),linear-gradient(160deg,var(--nuit) 0,#0a3d2f 100%);color:#fff;overflow:hidden}
+.hero .in{max-width:1120px;margin:auto;padding:60px 18px 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p.sous{font-size:1.15rem;color:#cfe9df;max-width:540px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.hero .mini{color:#9fd3c0;font-size:.9rem}
+.tel{justify-self:center;width:290px;border-radius:38px;background:#0b0f0d;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 2px #1f2a25;transform:rotate(3deg)}
+.ecran{border-radius:28px;overflow:hidden;background:#fff;color:var(--texte)}
+.ecran .bt{background:#0E9F6E;color:#fff;padding:22px 16px 16px;text-align:center}
+.ecran .bt .rond{width:54px;height:54px;border-radius:50%;background:#fff;margin:0 auto 8px;display:grid;place-items:center;font-size:1.6rem}
+.ecran .grille{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.ecran .pr{border-radius:14px;background:#f4f6f5;padding:8px;font-size:.75rem}
+.ecran .pr i{display:block;height:74px;border-radius:10px;margin-bottom:6px}
+.ecran .pr b{display:block;color:#0E9F6E}
+.ecran .bouton{margin:4px 12px 14px;border-radius:999px;background:#1DC8FF;color:#03263a;font-weight:800;text-align:center;padding:10px;font-size:.85rem}
+section{padding:64px 18px}
+.in2{max-width:1120px;margin:auto}
+.titre{text-align:center;max-width:680px;margin:0 auto 36px}
+.titre h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}
+.titre p{color:var(--gris)}
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.atout{background:#fff;border-radius:20px;padding:22px;box-shadow:var(--ombre);transition:transform .2s}
+.atout:hover{transform:translateY(-6px)}
+.atout .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:#e7f7f0;margin-bottom:12px}
+.atout h3{font-size:1.08rem}
+.atout p{color:var(--gris);margin:0;font-size:.95rem}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:e}
+.etape{position:relative;background:#fff;border-radius:20px;padding:26px 22px 22px;box-shadow:var(--ombre)}
+.etape::before{counter-increment:e;content:counter(e);position:absolute;top:-16px;left:22px;width:36px;height:36px;border-radius:50%;background:var(--or);color:var(--nuit);font-weight:800;display:grid;place-items:center}
+.etape p{color:var(--gris);margin:0}
+.prix{background:linear-gradient(160deg,var(--nuit),#0a3d2f);color:#fff}
+.offres{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:stretch}
+.offre{background:#fff;color:var(--texte);border-radius:26px;padding:28px 24px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.3);display:flex;flex-direction:column;position:relative;transition:transform .25s}
+.offre:hover{transform:translateY(-6px)}
+.offre.vedette{box-shadow:0 0 0 3px var(--or),0 30px 70px rgba(0,0,0,.35)}
+.offre h3{letter-spacing:.1em;color:var(--vert-f);font-size:1rem;margin:0 0 4px}
+.offre ul{flex:1}
+.offre li.non{color:#a0aab4}.offre li.non::before{content:"–";color:#c0c8cf}
+.ruban-o{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--or);color:var(--nuit);font-weight:800;font-size:.78rem;border-radius:999px;padding:.3em 1em;white-space:nowrap}
+.offre .montant{font-size:2.5rem;font-weight:800;color:var(--nuit);letter-spacing:-.02em}
+.offre .montant small{font-size:1rem;color:var(--gris);font-weight:600}
+.offre ul{list-style:none;padding:0;margin:20px 0 24px;text-align:left}
+.offre li{padding:7px 0 7px 30px;position:relative;border-bottom:1px dashed var(--bord)}
+.offre li::before{content:"✓";position:absolute;left:4px;color:var(--vert);font-weight:800}
+.badge-essai{display:inline-block;background:#fff4d6;color:#8a5a00;font-weight:800;border-radius:999px;padding:.35em 1em;margin-bottom:10px}
+.faq{max-width:760px;margin:auto}
+.faq details{background:#fff;border-radius:16px;padding:16px 20px;margin-bottom:10px;box-shadow:var(--ombre)}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--gris);margin:.6em 0 0}
+footer{background:var(--nuit);color:#9fd3c0;text-align:center;padding:30px 18px;font-size:.9rem}
+.installer{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:12px 14px;display:flex;gap:12px;align-items:center;max-width:520px;margin:auto}
+.installer img{width:42px;height:42px;border-radius:10px}
+.installer div{flex:1;font-size:.88rem}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr;padding-top:40px}.tel{transform:none;width:250px}.nav .liens a.l{display:none}}
+.revele{opacity:0;transform:translateY(15px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.revele.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="/"><img src="/icones/icone-192.png" alt=""><span class="nm">JA TERANGA<b>BUSINESS</b></span></a>
+  <nav class="liens"><a class="l" href="#prix">Prix</a><a class="l" href="#faq">Questions</a><a class="btn sec petit" href="/app#connexion">Se connecter</a></nav>
+</div></header>
+
+<div class="hero"><div class="in">
+  <div class="anim">
+    <h1>Votre boutique en ligne<br><em>en 5 minutes.</em></h1>
+    <p class="sous">Ajoutez vos produits avec votre téléphone, partagez votre lien sur WhatsApp, TikTok et Instagram. Vos clientes commandent et paient par <b>Wave</b> ou <b>Orange Money</b>.</p>
+    <div class="cta"><a class="btn or" href="/app#inscription">Créer ma boutique gratuitement</a><a class="btn sec" href="#comment">Comment ça marche ?</a></div>
+    <div class="mini">✓ 3 jours d'essai gratuit &nbsp; ✓ Sans carte bancaire &nbsp; ✓ Puis dès 2 500 FCFA / mois</div>
+  </div>
+  <div class="tel anim" style="animation-delay:.15s" aria-hidden="true"><div class="ecran">
+    <div class="bt"><div class="rond">🌸</div><b>Awa Beauté</b><div style="font-size:.75rem;opacity:.85">Livraison partout au Sénégal</div></div>
+    <div class="grille">
+      <div class="pr"><i style="background:linear-gradient(135deg,#fde68a,#f59e0b)"></i>Sérum visage<b>8 500 FCFA</b></div>
+      <div class="pr"><i style="background:linear-gradient(135deg,#bbf7d0,#10b981)"></i>Savon karité<b>2 000 FCFA</b></div>
+      <div class="pr"><i style="background:linear-gradient(135deg,#fecdd3,#f43f5e)"></i>Gloss rose<b>3 500 FCFA</b></div>
+      <div class="pr"><i style="background:linear-gradient(135deg,#c7d2fe,#6366f1)"></i>Parfum 50 ml<b>12 000 FCFA</b></div>
+    </div>
+    <div class="bouton">Payer avec Wave</div>
+  </div></div>
+</div></div>
+
+<section><div class="in2">
+  <div class="titre revele"><h2>Tout ce qu'il faut pour vendre en ligne</h2><p>Pensé pour les vendeuses et boutiques du Sénégal : simple, rapide, sur téléphone.</p></div>
+  <div class="atouts">
+    <div class="atout revele"><div class="ic">🛍️</div><h3>Votre vitrine à vous</h3><p>Votre logo, vos couleurs, vos produits avec photos et prix. Un lien unique à partager partout.</p></div>
+    <div class="atout revele"><div class="ic">💸</div><h3>Wave et Orange Money</h3><p>La cliente remplit ses informations puis est envoyée directement vers votre Wave ou votre Orange Money.</p></div>
+    <div class="atout revele"><div class="ic">🔔</div><h3>Alerte à chaque commande</h3><p>Vous recevez un e-mail avec le nom, le numéro et l'adresse de la cliente pour l'appeler tout de suite.</p></div>
+    <div class="atout revele"><div class="ic">✅</div><h3>Vous validez les paiements</h3><p>La cliente n'est remerciée qu'après que vous avez vérifié la réception de son argent. Pas de fausse confirmation.</p></div>
+    <div class="atout revele"><div class="ic">📱</div><h3>Une vraie application</h3><p>Installez JA TERANGA BUSINESS sur l'écran d'accueil de votre téléphone, sans Play Store ni App Store.</p></div>
+    <div class="atout revele"><div class="ic">📊</div><h3>Suivi de vos ventes</h3><p>Commandes, statuts (payée, expédiée, livrée), chiffre d'affaires du mois et visites de votre boutique.</p></div>
+  </div>
+</div></section>
+
+<section id="comment" style="background:#eef5f1"><div class="in2">
+  <div class="titre revele"><h2>Comment ça marche ?</h2></div>
+  <div class="etapes">
+    <div class="etape revele"><h3>Créez votre compte</h3><p>Nom de la boutique, téléphone, e-mail : c'est tout. Votre lien est prêt.</p></div>
+    <div class="etape revele"><h3>Ajoutez vos produits</h3><p>Prenez une photo, mettez un prix, c'est en ligne.</p></div>
+    <div class="etape revele"><h3>Partagez votre lien</h3><p>Dans votre statut WhatsApp, votre bio TikTok ou Instagram.</p></div>
+    <div class="etape revele"><h3>Recevez les commandes</h3><p>Vérifiez le paiement, validez, livrez. Votre cliente est informée.</p></div>
+  </div>
+</div></section>
+
+<section id="prix" class="prix"><div class="in2">
+  <div class="titre revele"><h2 style="color:#fff">Trois formules, sans commission</h2><p style="color:#cfe9df">L'argent de vos clientes arrive directement sur votre Wave ou Orange Money. Chaque abonnement dure 30 jours à partir de son activation.</p></div>
+  <div class="offres">
+    <div class="offre revele"><h3>STARTER</h3><div class="montant">2 500 <small>FCFA / mois</small></div><ul>
+      <li>Jusqu'à 15 produits</li><li>3 photos par produit</li><li>Commandes illimitées</li><li>Paiement Wave &amp; Orange Money</li><li>Alertes e-mail à chaque commande</li>
+      <li class="non">Prix barrés (promotions)</li><li class="non">Statistiques des ventes</li><li class="non">Export des commandes</li></ul>
+      <a class="btn sec" style="width:100%" href="/app#inscription">Commencer</a></div>
+    <div class="offre vedette revele"><span class="ruban-o">Le plus choisi</span><h3>BUSINESS</h3><div class="montant">5 000 <small>FCFA / mois</small></div><ul>
+      <li>Jusqu'à 100 produits</li><li>6 photos par produit</li><li>Commandes illimitées</li><li>Paiement Wave &amp; Orange Money</li><li>Alertes e-mail à chaque commande</li>
+      <li>Prix barrés (promotions)</li><li>Statistiques des ventes</li><li class="non">Export des commandes</li></ul>
+      <a class="btn or" style="width:100%" href="/app#inscription">Commencer l'essai gratuit</a></div>
+    <div class="offre revele"><h3>PREMIUM</h3><div class="montant">8 500 <small>FCFA / mois</small></div><ul>
+      <li>Jusqu'à 1 000 produits</li><li>10 photos par produit</li><li>Commandes illimitées</li><li>Paiement Wave &amp; Orange Money</li><li>Alertes e-mail à chaque commande</li>
+      <li>Prix barrés (promotions)</li><li>Statistiques des ventes</li><li>Export des commandes (Excel)</li><li>Sans mention « créée avec JA TERANGA BUSINESS »</li></ul>
+      <a class="btn sec" style="width:100%" href="/app#inscription">Commencer</a></div>
+  </div>
+  <p style="text-align:center;color:#cfe9df;font-size:.88rem;margin:22px auto 0;max-width:620px">3 jours d'essai gratuit avec les fonctionnalités BUSINESS. Paiement par Wave ou Orange Money, activé après vérification. Sans engagement : sans renouvellement, la boutique se met en pause.</p>
+</div></section>
+
+<section id="faq"><div class="faq">
+  <div class="titre revele"><h2>Questions fréquentes</h2></div>
+  <details class="revele"><summary>Est-ce que JA TERANGA BUSINESS prend une commission ?</summary><p>Non. Vos clientes paient directement sur votre numéro Wave ou Orange Money. Vous payez seulement votre abonnement (STARTER 2 500, BUSINESS 5 000 ou PREMIUM 8 500 FCFA par mois).</p></details>
+  <details class="revele"><summary>Que se passe-t-il après les 3 jours d'essai ?</summary><p>Vous choisissez une formule, payez par Wave ou Orange Money et transmettez la référence de transaction. Après vérification, votre abonnement est activé pour 30 jours. Sans paiement, votre boutique est mise en pause, vos produits et commandes restent enregistrés.</p></details>
+  <details class="revele"><summary>Comment savoir qu'une cliente a vraiment payé ?</summary><p>Vous vérifiez la réception dans votre application Wave ou Orange Money, puis vous cliquez « Paiement reçu » dans votre espace. La cliente voit alors la confirmation.</p></details>
+  <details class="revele"><summary>Comment installer l'application ?</summary><p>Ouvrez votre espace dans Chrome sur Android et touchez « Installer », ou sur iPhone touchez Partager puis « Sur l'écran d'accueil ».</p></details>
+  <details class="revele"><summary>Et la livraison ?</summary><p>Vous écrivez vos conditions de livraison (zones, frais, délais) dans vos réglages. Elles s'affichent sur votre boutique.</p></details>
+</div></section>
+
+<footer>© <span id="an"></span> JA TERANGA BUSINESS — Fait au Sénégal 🇸🇳 · <a href="/app" style="color:#FFC93C">Espace vendeuse</a></footer>
+
+<div class="installer cache" id="installer"><img src="/icones/icone-192.png" alt=""><div><b>Installer JA TERANGA BUSINESS</b><br>Accès rapide depuis votre écran d'accueil.</div><button class="btn petit" id="btn-installer">Installer</button><button class="x" id="fermer-installer" aria-label="Fermer">×</button></div>
+
+<script>
+document.getElementById("an").textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add("vu"),(i%6)*100);io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".revele").forEach(el=>io.observe(el));
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+let invite;addEventListener("beforeinstallprompt",e=>{e.preventDefault();invite=e;if(!localStorage.getItem("mb-inst-non"))document.getElementById("installer").classList.remove("cache")});
+document.getElementById("btn-installer").onclick=async()=>{if(!invite)return;invite.prompt();await invite.userChoice;document.getElementById("installer").classList.add("cache")};
+document.getElementById("fermer-installer").onclick=()=>{localStorage.setItem("mb-inst-non","1");document.getElementById("installer").classList.add("cache")};
+</script>
+</body>
+</html>

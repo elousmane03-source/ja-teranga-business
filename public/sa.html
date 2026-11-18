@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administration — JA TERANGA BUSINESS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#062A20">
+<link rel="icon" href="/icones/icone-192.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+.haut{background:var(--nuit);color:#fff;position:sticky;top:0;z-index:10}.haut .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 18px}
+.haut img{width:34px;height:34px;border-radius:9px}.haut b{flex:1;min-width:0}@media(max-width:420px){.haut img{display:none}.haut .in{gap:8px;padding:10px 12px}}
+.c{max-width:1240px;margin:auto;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--ombre)}.stat small{color:var(--gris);font-weight:600;font-size:.78rem}.stat b{display:block;font-size:1.35rem;margin-top:2px}
+.stat.alerte{background:#fff8e1}.stat.alerte b{color:#8a5a00}
+.onglets{display:flex;gap:8px;margin-bottom:14px;overflow:auto;scrollbar-width:none}.onglets button{flex:none;border:0;background:#fff;border-radius:999px;padding:.6em 1.15em;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.05);position:relative}.onglets button.on{background:var(--nuit);color:#fff}
+.onglets .n{background:var(--rouge);color:#fff;border-radius:999px;font-size:.7rem;padding:1px 7px;margin-left:6px}
+.outils{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.outils input,.outils select{max-width:260px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.88rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--bord);vertical-align:top}th{background:#f6f8f5;font-size:.72rem;text-transform:uppercase;color:var(--gris);position:sticky;top:0}
+.tw{overflow:auto;border-radius:16px;box-shadow:var(--ombre);background:#fff}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,var(--nuit),#0a3d2f);padding:20px}
+.login .carte{width:100%;max-width:380px}
+.demande{background:#fff;border-radius:18px;box-shadow:var(--ombre);padding:16px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-left:5px solid var(--or)}
+.demande .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-top:8px;font-size:.9rem}
+.demande .g small{display:block;color:var(--gris);font-size:.72rem;font-weight:700;text-transform:uppercase}
+.demande .montant{font-size:1.4rem;font-weight:800;color:var(--nuit)}
+@media(max-width:700px){.demande{grid-template-columns:1fr}}
+.qr-grille{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+.qr-case{border:1px solid #e5e7eb;border-radius:14px;padding:10px;text-align:center}.qr-case b{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;font-size:.9rem}
+.qr-case b img{width:22px;height:22px;border-radius:6px}.qr-img{width:100%;max-width:150px;border-radius:8px;display:block;margin:0 auto 8px}
+.qr-vide{height:110px;display:grid;place-items:center;background:#f8faf9;border-radius:8px;color:#94a3b8;margin-bottom:8px;font-size:.85rem}
+.p-en_attente{background:#fff4d6;color:#8a5a00}.p-accepte{background:#dcfce7;color:#166534}.p-refuse{background:#fee2e2;color:#991b1b}.p-annule{background:#eef0ee;color:#64748b}
+.f-starter{background:#e0f2fe;color:#075985}.f-business{background:#dcfce7;color:#166534}.f-premium{background:#fef3c7;color:#92400e}
+.grille-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.vide{text-align:center;color:var(--gris);padding:36px;background:#fff;border-radius:16px;box-shadow:var(--ombre)}
+</style>
+</head>
+<body>
+<div class="login" id="v-login"><form class="carte anim" id="f-login"><h2>🔐 Administration</h2><p style="color:var(--gris);margin-top:-6px">JA TERANGA BUSINESS</p><div id="l-err" class="erreur cache"></div><label class="champ"><span>Mot de passe</span><input type="password" name="motDePasse" required autocomplete="current-password"></label><button class="btn" style="width:100%">Entrer</button></form></div>
+<div id="v-sa" class="cache">
+  <header class="haut"><div class="in"><img src="/icones/icone-192.png" alt=""><b><span class="nm">JA TERANGA<em>BUSINESS · ADMIN</em></span></b><button class="btn sec petit" id="actu">↻</button><button class="btn sec petit" id="deco">Déconnexion</button></div></header>
+  <div class="c">
+    <div class="stats" id="stats"></div>
+    <div class="onglets" id="onglets"></div>
+    <div id="zone"></div>
+  </div>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlg-f"><div class="dlg-tete"><h3 id="dlg-t"></h3><button class="x" type="button" data-ferme>×</button></div><div class="dlg-corps" id="dlg-c"></div><div class="dlg-pied"><button class="btn sec" type="button" data-ferme>Annuler</button><button class="btn" id="dlg-ok">Confirmer</button></div></form></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const fcfa=n=>String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dt=d=>d?new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}):"—";
+const dth=d=>d?new Date(d).toLocaleString("fr-FR",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+const MODE={wave:"Wave",om:"Orange Money",manuel:"Activation manuelle"};
+const STATUT_PAY={en_attente:"⏳ En attente",accepte:"✓ Accepté",refuse:"✕ Refusé",annule:"Annulé"};
+const STATUT_ABO={essai:"Essai",actif:"Actif",expire:"Expiré",suspendu:"Suspendu"};
+const ACTION={demande:"Demande de paiement",activation:"Activation",refus:"Refus",suspension:"Suspension",reactivation:"Réactivation",annulation:"Annulation (vendeuse)",suppression:"Suppression",essai:"Essai modifié"};
+let T,onglet="demandes",recherche="",filtreAbo="";
+async function api(m,u,c){const r=await fetch(u,{method:m,headers:c?{"Content-Type":"application/json"}:{},body:c?JSON.stringify(c):undefined});const j=await r.json().catch(()=>({}));if(r.status===401&&u!=="/api/sa/connexion"){montrerLogin();throw new Error("Session expirée")}if(!r.ok)throw new Error(j.erreur||"Erreur");return j}
+function toast(t){let e=$(".toast");if(!e){e=document.createElement("div");e.className="toast";document.body.append(e)}e.textContent=t;e.classList.add("vu");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("vu"),2800)}
+function montrerLogin(){$("#v-login").classList.remove("cache");$("#v-sa").classList.add("cache")}
+document.querySelectorAll("[data-ferme]").forEach(b=>b.onclick=()=>$("#dlg").close());
+function boite(titre,html,libelle,classe){return new Promise(ok=>{$("#dlg-t").textContent=titre;$("#dlg-c").innerHTML=html;const b=$("#dlg-ok");b.textContent=libelle||"Confirmer";b.className="btn "+(classe||"");
+  $("#dlg-f").onsubmit=e=>{e.preventDefault();ok(Object.fromEntries(new FormData($("#dlg-f"))));$("#dlg").close()};$("#dlg").onclose=()=>ok(null);$("#dlg").showModal()})}
+$("#f-login").onsubmit=async e=>{e.preventDefault();try{await api("POST","/api/sa/connexion",Object.fromEntries(new FormData(e.target)));charger()}catch(x){$("#l-err").textContent=x.message;$("#l-err").classList.remove("cache")}};
+$("#deco").onclick=async()=>{await api("POST","/api/sa/deconnexion");location.reload()};
+$("#actu").onclick=()=>charger().then(()=>toast("Actualisé"));
+async function charger(){try{T=await api("GET","/api/sa/tableau")}catch{return montrerLogin()}$("#v-login").classList.add("cache");$("#v-sa").classList.remove("cache");
+  const s=T.stats;$("#stats").innerHTML=[["Paiements à vérifier",s.enAttente,s.enAttente?"alerte":""],["Abonnements actifs",s.actives],["STARTER",s.parFormule.starter],["BUSINESS",s.parFormule.business],["PREMIUM",s.parFormule.premium],["En essai",s.essais],["Expirés",s.expirees],["Suspendus",s.suspendues],["Revenus du mois",fcfa(s.revenusMois)],["Revenus total",fcfa(s.revenusTotal)]].map(x=>'<div class="stat '+(x[2]||"")+'"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("");
+  $("#onglets").innerHTML=[["demandes","Paiements à vérifier",s.enAttente],["abonnements","Abonnements"],["historique","Historique des paiements"],["journal","Journal"],["config","Configuration"]].map(o=>'<button data-o="'+o[0]+'" class="'+(onglet===o[0]?"on":"")+'">'+o[1]+(o[2]?'<span class="n">'+o[2]+'</span>':'')+'</button>').join("");
+  document.querySelectorAll("#onglets button").forEach(b=>b.onclick=()=>{onglet=b.dataset.o;document.querySelectorAll("#onglets button").forEach(x=>x.classList.toggle("on",x===b));dessiner()});
+  dessiner()}
+function dessiner(){({demandes:dDem,abonnements:dAbo,historique:dHist,journal:dJour,config:dConf})[onglet]()}
+const puceF=f=>f?'<span class="puce f-'+f+'">'+f.toUpperCase()+'</span>':'—';
+
+function dDem(){
+  const L=T.paiements.filter(p=>p.statut==="en_attente");
+  $("#zone").innerHTML='<div class="info">Avant d\'accepter : ouvrez votre application <b>Wave Business</b> ou <b>Orange Money</b> et vérifiez qu\'un paiement du <b>montant exact</b> est arrivé avec la <b>même référence</b>. Une déclaration seule ne suffit jamais.</div>'+
+  (L.length?L.map(p=>'<div class="demande anim"><div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:1.05rem">'+esc(p.boutique)+'</b>'+puceF(p.formule)+'<small style="color:var(--gris)">'+esc(p.code)+' · '+dth(p.creeLe)+'</small></div>'+
+    '<div class="g"><div><small>Montant attendu</small><span class="montant">'+fcfa(p.montant)+'</span></div><div><small>Moyen</small>'+MODE[p.mode]+'</div><div><small>Référence de transaction</small><b style="word-break:break-all">'+esc(p.reference)+'</b></div><div><small>Payé depuis</small>'+esc(p.numeroPayeur)+'</div></div></div>'+
+    '<div class="actions"><button class="btn" data-acc="'+p.id+'">✓ Accepter</button><button class="btn danger" data-ref="'+p.id+'">✕ Refuser</button></div></div>').join("")
+  :'<div class="vide">✅ Aucun paiement à vérifier.</div>');
+  document.querySelectorAll("[data-acc]").forEach(b=>b.onclick=async()=>{const p=T.paiements.find(x=>x.id===b.dataset.acc);
+    const r=await boite("Accepter le paiement",'<p>Confirmez-vous avoir <b>reçu '+fcfa(p.montant)+'</b> par '+MODE[p.mode]+' avec la référence <b>'+esc(p.reference)+'</b> ?</p><p>La boutique <b>'+esc(p.boutique)+'</b> passera en formule <b>'+esc(p.nomFormule)+'</b> pour 30 jours.</p><label class="interrupteur"><input type="checkbox" required> J\'ai vérifié dans mon application</label>',"✓ Accepter et activer");
+    if(!r)return;try{const j=await api("POST","/api/sa/paiements/"+p.id+"/accepter",{});toast("Abonnement activé jusqu'au "+dt(j.activation.fin));charger()}catch(x){toast(x.message)}});
+  document.querySelectorAll("[data-ref]").forEach(b=>b.onclick=async()=>{const p=T.paiements.find(x=>x.id===b.dataset.ref);
+    const r=await boite("Refuser la demande",'<p>Demande de <b>'+esc(p.boutique)+'</b> — '+fcfa(p.montant)+' — réf. '+esc(p.reference)+'</p><label class="champ"><span>Motif (envoyé à la vendeuse)</span><select name="motif"><option>Paiement introuvable</option><option>Montant incorrect</option><option>Référence de transaction invalide</option><option>Référence déjà utilisée</option></select></label>',"Refuser","danger");
+    if(!r)return;try{await api("POST","/api/sa/paiements/"+p.id+"/refuser",r);toast("Demande refusée");charger()}catch(x){toast(x.message)}});
+}
+function dAbo(){
+  const L=T.boutiques.filter(b=>(!filtreAbo||b.abonnement.statut===filtreAbo||b.abonnement.formule===filtreAbo)&&(!recherche||(b.nom+" "+b.slug+" "+(b.vendeuse.telephone||"")+" "+(b.vendeuse.email||"")).toLowerCase().includes(recherche)));
+  $("#zone").innerHTML='<div class="outils"><input type="text" id="rech" placeholder="Rechercher (nom, téléphone, e-mail)…" value="'+esc(recherche)+'"><select id="filt"><option value="">Tous</option>'+[["actif","Actifs"],["essai","En essai"],["expire","Expirés"],["suspendu","Suspendus"],["starter","STARTER"],["business","BUSINESS"],["premium","PREMIUM"]].map(o=>'<option value="'+o[0]+'"'+(filtreAbo===o[0]?" selected":"")+'>'+o[1]+'</option>').join("")+'</select></div>'+
+  '<div class="tw"><table><tr><th>Boutique</th><th>Vendeuse</th><th>Formule</th><th>Statut</th><th>Activé le</th><th>Expire le</th><th>Activité</th><th>Actions</th></tr>'+(L.map(b=>{const a=b.abonnement;return '<tr><td><b>'+esc(b.nom)+'</b><br><a href="/b/'+esc(b.slug)+'" target="_blank">/b/'+esc(b.slug)+'</a></td><td>'+esc((b.vendeuse.prenom||"")+" "+(b.vendeuse.nom||""))+'<br><small>'+esc(b.vendeuse.telephone)+'<br>'+esc(b.vendeuse.email)+'</small></td><td>'+(a.formule?puceF(a.formule):a.statut==="essai"?'<small>Essai (BUSINESS)</small>':'<small>'+(a.derniereFormule?"dernière : "+a.derniereFormule.toUpperCase():"—")+'</small>')+'</td><td><span class="puce p-'+a.statut+'">'+STATUT_ABO[a.statut]+'</span>'+(a.actif?'<br><small>'+a.joursRestants+' j restants</small>':'')+'</td><td>'+dt(a.debut)+'</td><td><b>'+dt(a.fin)+'</b></td><td><small>'+b.produits+' produits<br>'+b.commandes+' commandes</small></td><td><div class="actions"><button class="btn petit" data-act="'+b.id+'">Activer</button>'+(a.statut==="suspendu"?'<button class="btn sec petit" data-rea="'+b.id+'">Réactiver</button>':'<button class="btn sec petit" data-sus="'+b.id+'">Suspendre</button>')+'<button class="btn danger petit" data-sup="'+b.id+'">Supprimer</button></div></td></tr>'}).join("")||'<tr><td colspan="8" style="text-align:center;color:var(--gris);padding:30px">Aucune boutique.</td></tr>')+'</table></div>';
+  $("#rech").oninput=e=>{recherche=e.target.value.toLowerCase();const pos=e.target.selectionStart;dAbo();const r=$("#rech");r.focus();r.setSelectionRange(pos,pos)};
+  $("#filt").onchange=e=>{filtreAbo=e.target.value;dAbo()};
+  const B=id=>T.boutiques.find(x=>x.id===id);
+  document.querySelectorAll("[data-act]").forEach(b=>b.onclick=async()=>{const bo=B(b.dataset.act);
+    const r=await boite("Activer un abonnement — "+bo.nom,'<p style="margin-top:0">Activation manuelle pour 30 jours (ex. paiement reçu en espèces). Elle est enregistrée dans l\'historique.</p><label class="champ"><span>Formule</span><select name="formule">'+T.formules.map(f=>'<option value="'+f.id+'">'+f.nom+' — '+fcfa(f.prix)+'</option>').join("")+'</select></label><label class="champ"><span>Montant reçu (FCFA)</span><input type="number" name="montant" min="0" value="0"><small>0 si offert.</small></label><label class="champ"><span>Motif *</span><input type="text" name="motif" required minlength="3" placeholder="Ex. paiement en espèces le 20/10"></label>',"Activer 30 jours");
+    if(!r)return;try{await api("POST","/api/sa/boutiques/"+bo.id+"/activer",r);toast("Abonnement activé ✓");charger()}catch(x){toast(x.message)}});
+  document.querySelectorAll("[data-sus]").forEach(b=>b.onclick=async()=>{const bo=B(b.dataset.sus);const r=await boite("Suspendre — "+bo.nom,'<p>La boutique sera fermée au public et la vendeuse ne pourra plus utiliser les fonctions payantes. La date d\'expiration est conservée.</p><label class="champ"><span>Motif</span><input type="text" name="motif" placeholder="Facultatif"></label>',"Suspendre","danger");if(!r)return;try{await api("POST","/api/sa/boutiques/"+bo.id+"/suspendre",r);toast("Suspendu");charger()}catch(x){toast(x.message)}});
+  document.querySelectorAll("[data-rea]").forEach(b=>b.onclick=async()=>{try{await api("POST","/api/sa/boutiques/"+b.dataset.rea+"/reactiver",{});toast("Réactivé ✓");charger()}catch(x){toast(x.message)}});
+  document.querySelectorAll("[data-sup]").forEach(b=>b.onclick=async()=>{const bo=B(b.dataset.sup);const r=await boite("Supprimer définitivement — "+bo.nom,'<p class="erreur">Boutique, produits, commandes et compte seront effacés. L\'historique des paiements est conservé.</p><label class="champ"><span>Tapez <b>'+esc(bo.slug)+'</b> pour confirmer</span><input type="text" name="confirmation" required autocomplete="off"></label>',"Supprimer","danger");if(!r)return;try{await api("POST","/api/sa/boutiques/"+bo.id+"/supprimer",r);toast("Supprimée");charger()}catch(x){toast(x.message)}});
+}
+function dHist(){
+  const L=T.paiements.filter(p=>!recherche||(p.boutique+" "+p.reference+" "+p.code+" "+(p.numeroPayeur||"")).toLowerCase().includes(recherche));
+  $("#zone").innerHTML='<div class="outils"><input type="text" id="rech" placeholder="Rechercher (boutique, référence, numéro)…" value="'+esc(recherche)+'"></div><div class="tw"><table><tr><th>Date</th><th>Boutique</th><th>Formule</th><th>Montant</th><th>Moyen</th><th>Référence</th><th>Statut</th><th>Traité le</th><th>Période activée</th></tr>'+(L.map(p=>'<tr><td>'+dth(p.creeLe)+'<br><small>'+esc(p.code)+'</small></td><td>'+esc(p.boutique)+'</td><td>'+puceF(p.formule)+'</td><td><b>'+fcfa(p.montant)+'</b></td><td>'+MODE[p.mode]+(p.auto?' <small style="color:#03506f;font-weight:700">⚡ auto</small>':'')+(p.numeroPayeur?'<br><small>'+esc(p.numeroPayeur)+'</small>':'')+'</td><td style="word-break:break-all">'+esc(p.reference)+(p.note?'<br><small>'+esc(p.note)+'</small>':'')+'</td><td><span class="puce p-'+p.statut+'">'+STATUT_PAY[p.statut]+'</span>'+(p.motifRefus?'<br><small>'+esc(p.motifRefus)+'</small>':'')+'</td><td>'+dth(p.traiteLe)+'</td><td><small>'+(p.activation?dt(p.activation.debut)+' → '+dt(p.activation.fin):'—')+'</small></td></tr>').join("")||'<tr><td colspan="9" style="text-align:center;color:var(--gris);padding:30px">Aucun paiement.</td></tr>')+'</table></div>';
+  $("#rech").oninput=e=>{recherche=e.target.value.toLowerCase();const pos=e.target.selectionStart;dHist();const r=$("#rech");r.focus();r.setSelectionRange(pos,pos)};
+}
+function dJour(){
+  $("#zone").innerHTML='<div class="tw"><table><tr><th>Date</th><th>Boutique</th><th>Action</th><th>Détails</th><th>Par</th></tr>'+(T.journal.map(j=>'<tr><td>'+dth(j.date)+'</td><td>'+esc(j.boutique)+'</td><td><b>'+(ACTION[j.action]||esc(j.action))+'</b></td><td>'+esc(j.details)+'</td><td>'+esc(j.par)+'</td></tr>').join("")||'<tr><td colspan="5" style="text-align:center;color:var(--gris);padding:30px">Journal vide.</td></tr>')+'</table></div>';
+}
+function dConf(){
+  const c=T.config;
+  $("#zone").innerHTML='<div class="grille-c"><div class="carte anim"><h3>💳 Où les vendeuses paient leur abonnement</h3><form id="f-pay">'+
+  '<label class="champ"><span>Numéro Wave Business</span><input type="tel" name="numeroWave" value="'+esc(c.numeroWave)+'"></label><label class="champ"><span>Lien Wave Business (pay.wave.com/m/…)</span><input type="url" name="lienWave" value="'+esc(c.lienWave)+'"><small>Le montant de la formule est pré-rempli automatiquement.</small></label>'+
+  '<label class="champ"><span>Numéro Orange Money</span><input type="tel" name="numeroOM" value="'+esc(c.numeroOM)+'"></label><label class="champ"><span>Lien Orange Money (facultatif)</span><input type="url" name="lienOM" value="'+esc(c.lienOM)+'"></label>'+
+  '<div class="qr-grille">'+[["qrWave","Wave","logo-wave.png","lienWave"],["qrOM","Orange Money","logo-orange-money.png","lienOM"]].map(q=>'<div class="qr-case"><b><img src="/icones/'+q[2]+'" alt=""> QR '+q[1]+'</b>'+(c[q[0]]?'<img class="qr-img" src="'+esc(c[q[0]])+'" alt="QR '+q[1]+'">':'<div class="qr-vide">Aucun QR</div>')+'<label class="btn sec petit">'+(c[q[0]]?"Changer":"Ajouter le QR")+'<input type="file" accept="image/*" hidden data-qr="'+q[0]+'" data-lien="'+q[3]+'"></label>'+(c[q[0]]?' <button type="button" class="btn sec petit" data-qrsup="'+q[0]+'">Retirer</button>':'')+'</div>').join("")+'</div><small style="display:block;margin:-4px 0 12px;color:var(--gris)">Ajoutez la capture de votre QR marchand : l\'application y lit votre lien de paiement. Les vendeuses ne voient pas le QR, seulement les boutons Wave et Orange Money qui ouvrent directement l\'application avec le bon montant.</small>'+
+  '<label class="champ"><span>Nom du titulaire affiché (facultatif)</span><input type="text" name="titulaire" value="'+esc(c.titulaire)+'"></label><label class="champ"><span>Votre e-mail (alerte à chaque demande)</span><input type="email" name="emailAlertes" value="'+esc(c.emailAlertes)+'"></label><button class="btn">Enregistrer</button></form></div>'+
+  '<div class="carte anim"><h3>📋 Formules</h3><div class="tw" style="box-shadow:none"><table><tr><th>Formule</th><th>Prix / 30 j</th><th>Produits</th><th>Photos</th><th>Options</th></tr>'+T.formules.map(f=>'<tr><td>'+puceF(f.id)+'</td><td><b>'+fcfa(f.prix)+'</b></td><td>'+f.produits+'</td><td>'+f.photos+'</td><td><small>'+[f.promos&&"Promotions",f.stats&&"Statistiques",f.export&&"Export Excel",f.sansMention&&"Sans mention"].filter(Boolean).join(", ")+'</small></td></tr>').join("")+'</table></div><p style="font-size:.85rem;color:var(--gris)">Essai gratuit : '+c.essaiJours+' jours avec les fonctions BUSINESS.</p></div>'+
+  '<div class="carte anim" id="wave-abo"></div>'+
+  '<div class="carte anim"><h3>🔒 Mot de passe administrateur</h3><form id="f-mdp"><label class="champ"><span>Nouveau mot de passe (10 caractères min.)</span><input type="password" name="nouveauMdp" minlength="10" required autocomplete="new-password"></label><button class="btn sec">Changer</button></form></div></div>';
+  $("#f-pay").onsubmit=async e=>{e.preventDefault();try{await api("PUT","/api/sa/config",Object.fromEntries(new FormData(e.target)));toast("Enregistré ✓");charger()}catch(x){toast(x.message)}};
+  $("#f-mdp").onsubmit=async e=>{e.preventDefault();try{await api("PUT","/api/sa/config",Object.fromEntries(new FormData(e.target)));e.target.reset();toast("Mot de passe changé ✓")}catch(x){toast(x.message)}};
+  waveAbo();
+  document.querySelectorAll("[data-qr]").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;
+    try{const {url,texte}=await lireQR(f);const corps={[inp.dataset.qr]:url};
+      if(!texte)toast("⚠ Ce QR n'a pas pu être lu automatiquement. Vérifiez qu'il est net et bien cadré.");
+      else if(/^https:\/\//.test(texte)){const champ=document.querySelector('[name="'+inp.dataset.lien+'"]');if(champ&&!champ.value){corps[inp.dataset.lien]=texte}}
+      await api("PUT","/api/sa/config",corps);toast("QR enregistré ✓"+(texte?" (lisible)":""));charger()}catch(x){toast(x.message)}});
+  document.querySelectorAll("[data-qrsup]").forEach(b=>b.onclick=async()=>{if(!confirm("Retirer ce QR ?"))return;try{await api("PUT","/api/sa/config",{[b.dataset.qrsup]:""});toast("QR retiré");charger()}catch(x){toast(x.message)}});
+}
+function lireQR(fichier){return new Promise((ok,ko)=>{const r=new FileReader();r.onerror=()=>ko(new Error("Lecture impossible"));r.onload=()=>{const im=new Image();im.onerror=()=>ko(new Error("Image invalide"));im.onload=()=>{
+  const k=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);
+  let texte="";try{const d=cx.getImageData(0,0,cv.width,cv.height);const q=window.jsQR&&jsQR(d.data,cv.width,cv.height,{inversionAttempts:"attemptBoth"});texte=q?q.data:""}catch{}
+  ok({url:cv.toDataURL("image/png"),texte})};im.src=r.result};r.readAsDataURL(fichier)})}
+function waveAbo(){
+  const w=T.config.waveAuto||{},z=$("#wave-abo");if(!z)return;
+  z.innerHTML='<h3>⚡ Abonnements payés par Wave — activation automatique <span class="puce '+(w.actif?'p-accepte">Activé':'p-annule">Désactivé')+'</span></h3>'+
+  '<p style="font-size:.9rem;color:#334155;margin:0 0 10px">Avec votre clé API Wave Business, la vendeuse paie sa formule par Wave et son abonnement s\'active <b>tout seul</b> dès que Wave confirme le montant exact. L\'argent arrive sur votre Wave Business. Orange Money et la méthode par référence restent disponibles (vérification manuelle).</p>'+
+  '<details style="margin-bottom:10px"><summary style="font-weight:700;cursor:pointer">Où trouver ma clé ?</summary><ol style="font-size:.88rem;padding-left:18px"><li>Sur ordinateur : <b>business.wave.com</b> → <b>Développeurs</b> → <b>Clés API</b> → <b>Créer une clé</b> → cochez <b>Checkout API</b>. Ne mettez pas de restriction d\'adresse IP.</li><li>Copiez la clé (<code>wave_sn_prod_…</code>), Wave ne la montre qu\'une fois, et collez-la ici.</li><li>Facultatif : <b>Développeurs → Webhooks</b>, adresse <code style="word-break:break-all">'+esc(w.urlWebhook||"")+'</code>, événement <b>checkout.session.completed</b>, sécurité <b>Signing secret</b>.</li></ol><p style="font-size:.85rem;color:#8a5a00;background:#fff8e1;border-radius:10px;padding:8px 10px">🔒 Ne donnez jamais cette clé à personne. Elle est chiffrée sur le serveur et n\'est jamais réaffichée.</p></details>'+
+  '<form id="f-wave-abo"><label class="champ"><span>Clé API Wave'+(w.configuree?' (enregistrée '+esc(w.cleFin)+')':'')+'</span><input type="password" name="cle" autocomplete="off" placeholder="'+(w.configuree?"Laisser vide pour garder la clé actuelle":"wave_sn_prod_…")+'"></label>'+
+  '<label class="champ"><span>Secret du webhook (facultatif)'+(w.webhook?' — enregistré':'')+'</span><input type="password" name="webhook" autocomplete="off" placeholder="wave_sn_WHS_…"></label>'+
+  '<label style="display:flex;gap:8px;align-items:center;font-weight:600;margin:6px 0 12px"><input type="checkbox" name="actif" '+(w.actif?"checked":"")+'> Activer l\'activation automatique par Wave</label>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">Enregistrer et vérifier</button>'+(w.configuree?'<button type="button" class="btn sec" id="wa-suppr">Effacer la clé</button>':'')+'</div></form>';
+  $("#f-wave-abo").onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button.btn");b.disabled=true;b.textContent="Vérification auprès de Wave…";
+    try{const j=await api("PUT","/api/sa/wave-auto",{cle:f.cle.value,webhook:f.webhook.value,actif:f.actif.checked});T.config.waveAuto=j.waveAuto;toast(j.message);waveAbo()}catch(x){toast(x.message);b.disabled=false;b.textContent="Enregistrer et vérifier"}};
+  const sp=$("#wa-suppr");if(sp)sp.onclick=async()=>{if(!confirm("Effacer la clé ? Les abonnements reviendront à la vérification manuelle."))return;try{const j=await api("PUT","/api/sa/wave-auto",{supprimer:true});T.config.waveAuto=j.waveAuto;toast(j.message);waveAbo()}catch(x){toast(x.message)}};
+}
+charger();setInterval(()=>{if(!document.hidden&&T&&!$("#dlg").open&&document.activeElement.tagName!=="INPUT")charger()},60000);
+</script>
+<script src="/js/jsQR.js"></script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mon espace — JA TERANGA BUSINESS</title>
+<meta name="theme-color" content="#062A20">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icones/icone-192.png">
+<link rel="apple-touch-icon" href="/icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JA TERANGA">
+<link rel="stylesheet" href="/style.css">
+<style>
+body{padding-bottom:84px}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(160deg,var(--nuit),#0a3d2f)}
+.auth .carte{width:100%;max-width:440px;padding:28px}
+.auth .marque{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:800;font-size:1.2rem;margin-bottom:6px;text-decoration:none;color:var(--nuit)}
+.auth .marque img{width:40px;height:40px;border-radius:11px}
+.auth .marque .nm b{color:var(--vert)}
+.onglets-auth{display:grid;grid-template-columns:1fr 1fr;background:#f1f5f2;border-radius:999px;padding:4px;margin:16px 0 20px}
+.onglets-auth button{border:0;background:none;border-radius:999px;padding:.6em;font-weight:700;cursor:pointer;color:var(--gris)}
+.onglets-auth button.on{background:#fff;color:var(--nuit);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.prefixe{display:flex;align-items:center;border:1.5px solid var(--bord);border-radius:12px;background:#fff;overflow:hidden}
+.prefixe span{padding:0 0 0 .9em;color:var(--gris);font-size:.85rem;white-space:nowrap}
+.prefixe input{border:0!important;box-shadow:none!important;padding-left:2px}
+.haut{background:var(--nuit);color:#fff;position:sticky;top:0;z-index:20}
+.haut .in{max-width:980px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.haut .lg{width:38px;height:38px;border-radius:50%;background:#fff center/cover;flex:none;display:grid;place-items:center;color:var(--nuit);font-weight:800}
+.haut .t{flex:1;min-width:0}
+.haut .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.haut .t small{color:#9fd3c0}
+.contenu{max-width:980px;margin:auto;padding:16px}
+.bas{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--bord);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bas a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600;color:var(--gris);text-decoration:none;padding:4px 0;position:relative}
+.bas a i{font-style:normal;font-size:1.3rem;transition:transform .2s}
+.bas a.on{color:var(--vert-f)}
+.bas a.on i{transform:translateY(-2px) scale(1.1)}
+.bas .pastille{position:absolute;top:0;left:55%;background:var(--rouge);color:#fff;font-size:.65rem;border-radius:999px;padding:0 5px;min-width:16px;text-align:center}
+.ruban{border-radius:16px;padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ruban.essai{background:#fff8e1;color:#7a5200}
+.ruban.expire{background:#fff1f1;color:#991b1b}
+.ruban div{flex:1;min-width:200px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:#fff;border-radius:16px;padding:16px;box-shadow:var(--ombre)}
+.stat small{color:var(--gris);font-weight:600}
+.stat b{display:block;font-size:1.45rem;margin-top:4px}
+.lien-b{display:flex;gap:8px;align-items:center;background:#f1f5f2;border-radius:12px;padding:8px 8px 8px 12px;margin:10px 0}
+.lien-b code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+h2.sec{font-size:1.25rem;margin:4px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.liste-p{display:grid;gap:10px}
+.lp{background:#fff;border-radius:16px;box-shadow:var(--ombre);display:flex;gap:12px;padding:10px;align-items:center;cursor:pointer;transition:transform .15s}
+.lp:hover{transform:translateY(-2px)}
+.lp .ph{width:64px;height:64px;border-radius:12px;background:#eef0ee center/cover;flex:none}
+.lp .t{flex:1;min-width:0}
+.lp .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp .t small{color:var(--gris)}
+.vide{text-align:center;color:var(--gris);padding:40px 16px;background:#fff;border-radius:16px;box-shadow:var(--ombre)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:6px}
+.photos .ph{aspect-ratio:1;border-radius:12px;background:#eef0ee center/cover;position:relative}
+.photos .ph button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
+.photos label.aj{aspect-ratio:1;border-radius:12px;border:2px dashed var(--bord);display:grid;place-items:center;color:var(--gris);font-size:.8rem;cursor:pointer;text-align:center}
+.filtres{display:flex;gap:8px;overflow:auto;margin-bottom:12px;scrollbar-width:none}
+.filtres button{flex:none;border:0;background:#fff;border-radius:999px;padding:.45em 1em;font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.filtres button.on{background:var(--nuit);color:#fff}
+.cmd{background:#fff;border-radius:16px;box-shadow:var(--ombre);padding:14px;margin-bottom:10px}
+.cmd .l1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cmd .det{font-size:.9rem;color:#334155;margin:8px 0}
+.cmd .det div{margin:2px 0}
+.cmd .boutons{display:flex;gap:6px;flex-wrap:wrap}
+.grille2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grille2{grid-template-columns:1fr}}
+.interrupteur{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:600;cursor:pointer}
+.interrupteur input{width:20px;height:20px;accent-color:var(--vert)}
+.bloc{margin-bottom:16px}
+.bloc h3{font-size:1rem;margin-bottom:12px}
+.couleurs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.couleurs button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--bord);cursor:pointer}
+.couleurs button.on{box-shadow:0 0 0 3px var(--nuit)}
+.abo-carte{text-align:center}
+.abo-carte .montant{font-size:2.4rem;font-weight:800}
+.chargement{display:grid;place-items:center;min-height:60vh;color:var(--gris)}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:16px}
+.formule{background:#fff;border-radius:20px;box-shadow:var(--ombre);padding:20px;display:flex;flex-direction:column;position:relative;border:2px solid transparent;transition:transform .2s,border-color .2s}
+.formule:hover{transform:translateY(-4px)}
+.formule.vedette{border-color:var(--vert)}
+.formule.choisie{border-color:var(--or);box-shadow:0 0 0 4px rgba(255,201,60,.25),var(--ombre)}
+.formule .ruban-f{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--vert);color:#fff;font-size:.72rem;font-weight:800;border-radius:999px;padding:.25em .8em;white-space:nowrap}
+.formule h3{margin:0;font-size:.95rem;letter-spacing:.08em;color:var(--vert-f)}
+.formule .px{font-size:2rem;font-weight:800;margin:6px 0 2px;color:var(--nuit)}
+.formule .px small{font-size:.85rem;color:var(--gris);font-weight:600}
+.formule ul{list-style:none;padding:0;margin:12px 0 16px;font-size:.88rem;flex:1}
+.formule li{padding:5px 0 5px 24px;position:relative}
+.formule li::before{content:"✓";position:absolute;left:2px;color:var(--vert);font-weight:800}
+.formule li.non{color:#a0aab4}
+.formule li.non::before{content:"–";color:#c0c8cf}
+.etat-abo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px;text-align:left}
+.etat-abo div{background:#f6f8f5;border-radius:12px;padding:10px 12px}
+.etat-abo small{display:block;color:var(--gris);font-size:.75rem;font-weight:600}
+.etat-abo b{font-size:1rem}
+.barre{height:8px;border-radius:99px;background:#e8eee9;overflow:hidden;margin-top:10px}
+.barre i{display:block;height:100%;background:linear-gradient(90deg,var(--vert),#34d399);border-radius:99px}
+.a-payer{background:linear-gradient(160deg,var(--nuit),#0a3d2f);color:#fff;border-radius:18px;padding:18px;text-align:center;margin-bottom:14px}
+.a-payer .m{font-size:2.3rem;font-weight:800;color:var(--or)}
+.modes-p{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mode-p{border:2px solid var(--bord);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;background:#fff}
+.mode-p.on{border-color:var(--vert);box-shadow:0 0 0 4px rgba(14,159,110,.12)}
+.mode-p.indispo{opacity:.45;pointer-events:none}
+.mode-p .lg2{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}
+img.lg2{object-fit:cover;background:#fff}.btn img.lg2{width:26px;height:26px;border-radius:7px;flex:none;margin-right:2px}
+.btn.om-b{background:#FF7900;color:#fff}
+.gros-pay{width:100%;padding:.95em 1.2em;font-size:1.02rem;border-radius:14px;justify-content:center}.gros-pay img.lg2{width:30px;height:30px}
+.qr-abo{text-align:center;background:#fff;border:1px solid var(--bord);border-radius:16px;padding:12px;margin:8px 0}
+.qr-abo img{width:220px;max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto 8px;image-rendering:pixelated}
+.qr-abo small{display:block;color:var(--gris);margin-bottom:8px}
+.instr{background:#f6f8f5;border-radius:14px;padding:14px;margin-bottom:14px}
+.instr ol{margin:0;padding-left:20px}.instr li{margin:4px 0}
+.histo{width:100%;border-collapse:collapse;font-size:.85rem}
+.histo th,.histo td{padding:9px 8px;border-bottom:1px solid var(--bord);text-align:left;vertical-align:top}
+.histo th{font-size:.72rem;text-transform:uppercase;color:var(--gris)}
+.wave-auto-abo{background:#e6f9ff;border-radius:16px;padding:14px;margin-top:4px}.wave-auto-abo p{font-size:.88rem;color:#03506f;margin:10px 0 6px}
+.lienb{background:none;border:0;color:var(--gris);text-decoration:underline;font:inherit;font-size:.82rem;cursor:pointer;padding:4px 0}
+.attente-w{display:flex;gap:10px;align-items:center;background:#e6f9ff;color:#03506f;border-radius:12px;padding:12px;font-size:.92rem}
+.attente-w .sablier{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid #1DC8FF;border-right-color:transparent;animation:tourne 1s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.btn.occupe{opacity:.7;pointer-events:none}
+.bravo{position:fixed;inset:0;z-index:99;background:rgba(8,37,29,.55);display:grid;place-items:center;padding:20px;animation:fondu .25s ease}
+.bravo-c{background:#fff;border-radius:22px;padding:26px 22px;text-align:center;max-width:340px;animation:monteB .45s cubic-bezier(.2,1.4,.4,1)}
+.bravo-c svg{width:84px;height:84px}.bravo-c circle{fill:#dcfce7}.bravo-c path{fill:none;stroke:#16a34a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:traceB .5s ease .3s forwards}
+@keyframes traceB{to{stroke-dashoffset:0}}@keyframes monteB{from{transform:translateY(30px) scale(.9);opacity:0}}@keyframes fondu{from{opacity:0}}
+.p-en_attente{background:#fff4d6;color:#8a5a00}.p-accepte{background:#dcfce7;color:#166534}.p-refuse{background:#fee2e2;color:#991b1b}.p-annule{background:#eef0ee;color:#64748b}
+.verrou{font-size:.78rem;color:#8a5a00;background:#fff4d6;border-radius:8px;padding:2px 8px;display:inline-block;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="vue-auth" class="auth cache">
+  <div class="carte anim">
+    <a class="marque" href="/"><img src="/icones/icone-192.png" alt=""><span class="nm">JA TERANGA<b>BUSINESS</b></span></a>
+    <div class="onglets-auth"><button data-o="inscription" class="on">Créer ma boutique</button><button data-o="connexion">Se connecter</button></div>
+    <div id="auth-err" class="erreur cache"></div>
+    <form id="f-inscription">
+      <label class="champ"><span>Nom de votre boutique</span><input type="text" name="boutique" required placeholder="Ex. Awa Beauté" maxlength="60"></label>
+      <label class="champ"><span>Adresse de votre boutique</span><div class="prefixe"><span id="pref-url">/b/</span><input type="text" name="slug" required placeholder="awa-beaute" maxlength="40"></div><small>Lettres, chiffres et tirets. C'est le lien que vous partagerez.</small></label>
+      <div class="grille2"><label class="champ"><span>Prénom</span><input type="text" name="prenom" required autocomplete="given-name"></label><label class="champ"><span>Nom</span><input type="text" name="nom" autocomplete="family-name"></label></div>
+      <label class="champ"><span>Téléphone (Wave / WhatsApp)</span><input type="tel" name="telephone" required placeholder="77 123 45 67" autocomplete="tel"></label>
+      <label class="champ"><span>E-mail (pour recevoir les commandes)</span><input type="email" name="email" required autocomplete="email" placeholder="Ex. awa.diop@gmail.com"></label>
+      <label class="champ"><span>Mot de passe</span><input type="password" name="motDePasse" required minlength="8" autocomplete="new-password"><small>8 caractères minimum.</small></label>
+      <button class="btn" style="width:100%" type="submit">Créer ma boutique — 3 jours gratuits</button>
+      <p style="font-size:.8rem;color:var(--gris);text-align:center;margin:10px 0 0">Ensuite à partir de 2 500 FCFA / mois (Wave ou Orange Money). Sans engagement.</p>
+    </form>
+    <form id="f-connexion" class="cache">
+      <label class="champ"><span>E-mail</span><input type="email" name="email" required autocomplete="email" placeholder="Ex. awa.diop@gmail.com"></label>
+      <label class="champ"><span>Mot de passe</span><input type="password" name="motDePasse" required autocomplete="current-password"></label>
+      <button class="btn" style="width:100%" type="submit">Se connecter</button>
+      <p style="font-size:.82rem;color:var(--gris);text-align:center;margin:12px 0 0">Mot de passe oublié ? Écrivez au support JA TERANGA BUSINESS sur WhatsApp.</p>
+    </form>
+  </div>
+</div>
+
+<div id="vue-app" class="cache">
+  <header class="haut"><div class="in"><div class="lg" id="h-logo"></div><div class="t"><b id="h-nom"></b><small id="h-abo"></small></div><a class="btn or petit" id="h-voir" target="_blank" rel="noopener">Voir ma boutique</a></div></header>
+  <div class="contenu" id="contenu"><div class="chargement">Chargement…</div></div>
+  <nav class="bas">
+    <a href="#accueil" data-v="accueil"><i>🏠</i>Accueil</a>
+    <a href="#produits" data-v="produits"><i>🛍️</i>Produits</a>
+    <a href="#commandes" data-v="commandes"><i>📦</i>Commandes<span class="pastille cache" id="pastille"></span></a>
+    <a href="#reglages" data-v="reglages"><i>⚙️</i>Réglages</a>
+    <a href="#abonnement" data-v="abonnement"><i>⭐</i>Abonnement</a>
+  </nav>
+</div>
+
+<dialog id="dlg-p"><form id="f-produit" method="dialog">
+  <div class="dlg-tete"><h3 id="dlgp-titre">Nouveau produit</h3><button class="x" type="button" data-ferme>×</button></div>
+  <div class="dlg-corps">
+    <div id="p-err" class="erreur cache"></div>
+    <span style="font-size:.85rem;font-weight:600;display:block;margin-bottom:6px" id="p-photos-lim">Photos</span>
+    <div class="photos" id="p-photos"></div>
+    <label class="champ"><span>Nom du produit *</span><input type="text" name="nom" required maxlength="120"></label>
+    <div class="grille2"><label class="champ"><span>Prix (FCFA) *</span><input type="number" name="prix" required min="1" inputmode="numeric"></label><label class="champ"><span>Ancien prix (facultatif)</span><input type="number" name="prixBarre" min="0" inputmode="numeric"><small id="p-promo">Affiché barré.</small></label></div>
+    <div class="grille2"><label class="champ"><span>Catégorie</span><input type="text" name="categorie" list="cats" maxlength="40" placeholder="Ex. Soins visage"><datalist id="cats"></datalist></label>
+    <label class="champ"><span>Disponibilité</span><select name="statut"><option value="disponible">Disponible</option><option value="sur_commande">Sur commande</option><option value="bientot">Bientôt disponible</option><option value="rupture">Rupture de stock</option></select></label></div>
+    <label class="champ"><span>Description</span><textarea name="description" maxlength="2000" placeholder="Contenance, utilisation, conseils… (seulement ce que vous savez être vrai)"></textarea></label>
+    <label class="interrupteur"><input type="checkbox" name="visible" checked> Visible sur la boutique</label>
+  </div>
+  <div class="dlg-pied"><button class="btn danger cache" type="button" id="p-suppr">Supprimer</button><span style="flex:1"></span><button class="btn" type="submit" id="p-ok">Enregistrer</button></div>
+</form></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const fcfa=n=>String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const intl=t=>{let d=String(t||"").replace(/\D/g,"");if(d.length===9)d="221"+d;return d};
+const slugifier=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40);
+const dateCourte=d=>d?new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}):"—";
+const dateLongue=d=>d?new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"—";
+const dateFr=d=>new Date(d).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+const STATUTS={a_verifier:"⏳ À vérifier",paiement_recu:"✓ Paiement reçu",expediee:"🚚 Expédiée",livree:"📦 Livrée",annulee:"✕ Annulée"};
+const DISPO={disponible:"Disponible",sur_commande:"Sur commande",bientot:"Bientôt disponible",rupture:"Rupture"};
+let M=null,CMDS=[],filtre="a_verifier";
+async function api(meth,url,corps){
+  const r=await fetch(url,{method:meth,headers:corps?{"Content-Type":"application/json"}:{},body:corps?JSON.stringify(corps):undefined,credentials:"same-origin"});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&url.startsWith("/api/v/")&&M){M=null;montrerAuth("connexion");throw new Error(j.erreur||"Session expirée")}
+  if(!r.ok)throw new Error(j.erreur||"Erreur "+r.status);return j;
+}
+function toast(t){let e=$(".toast");if(!e){e=document.createElement("div");e.className="toast";document.body.append(e)}e.textContent=t;e.classList.add("vu");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("vu"),2600)}
+document.querySelectorAll("[data-ferme]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#pref-url").textContent=location.host+"/b/";
+
+/* ---------- Authentification ---------- */
+function montrerAuth(o){$("#vue-app").classList.add("cache");$("#vue-auth").classList.remove("cache");ongletAuth(o||"inscription")}
+function ongletAuth(o){document.querySelectorAll(".onglets-auth button").forEach(b=>b.classList.toggle("on",b.dataset.o===o));$("#f-inscription").classList.toggle("cache",o!=="inscription");$("#f-connexion").classList.toggle("cache",o!=="connexion");$("#auth-err").classList.add("cache")}
+document.querySelectorAll(".onglets-auth button").forEach(b=>b.onclick=()=>ongletAuth(b.dataset.o));
+let slugTouche=false;
+$("#f-inscription").boutique.oninput=e=>{if(!slugTouche)$("#f-inscription").slug.value=slugifier(e.target.value)};
+$("#f-inscription").slug.oninput=e=>{slugTouche=true;const p=e.target.selectionStart;e.target.value=e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,"-");e.target.setSelectionRange(p,p)};
+for(const id of["f-inscription","f-connexion"])$("#"+id).onsubmit=async e=>{
+  e.preventDefault();const f=e.target,b=f.querySelector("[type=submit]"),t=b.textContent;b.disabled=true;b.textContent="Patientez…";
+  try{await api("POST",id==="f-inscription"?"/api/inscription":"/api/connexion",Object.fromEntries(new FormData(f)));location.hash=id==="f-inscription"?"#bienvenue":"#accueil";await charger()}
+  catch(x){$("#auth-err").textContent=x.message;$("#auth-err").classList.remove("cache")}
+  finally{b.disabled=false;b.textContent=t}
+};
+
+/* ---------- Chargement ---------- */
+async function charger(){
+  try{M=await api("GET","/api/v/moi")}catch{return montrerAuth(location.hash==="#connexion"?"connexion":"inscription")}
+  $("#vue-auth").classList.add("cache");$("#vue-app").classList.remove("cache");
+  entete();router();
+}
+function urlBoutique(){return location.origin+"/b/"+M.boutique.slug}
+function entete(){
+  const b=M.boutique,a=b.abonnement;
+  $("#h-nom").textContent=b.nom;$("#h-voir").href="/b/"+b.slug;
+  $("#h-logo").style.backgroundImage=b.logo?"url('"+b.logo+"')":"";$("#h-logo").textContent=b.logo?"":(b.nom[0]||"?").toUpperCase();
+  $("#h-abo").textContent=a.statut==="essai"?"Essai gratuit · "+a.joursRestants+" j restants":a.statut==="actif"?a.nomFormule+" · expire le "+dateCourte(a.fin):a.statut==="suspendu"?"⚠ Abonnement suspendu":"⚠ Abonnement expiré";
+  const n=M.stats.aVerifier;$("#pastille").textContent=n;$("#pastille").classList.toggle("cache",!n);
+}
+addEventListener("hashchange",()=>{if(M)router()});
+function router(){
+  let v=(location.hash||"#accueil").slice(1);if(v==="bienvenue")v="accueil";
+  if(!["accueil","produits","commandes","reglages","abonnement"].includes(v))v="accueil";
+  document.querySelectorAll(".bas a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+  scrollTo(0,0);({accueil:vAccueil,produits:vProduits,commandes:vCommandes,reglages:vReglages,abonnement:vAbonnement})[v]();
+}
+function ruban(){
+  const a=M.boutique.abonnement;
+  if(a.statut==="essai")return '<div class="ruban essai anim"><div>🎁 <b>Essai gratuit : '+a.joursRestants+' jour'+(a.joursRestants>1?"s":"")+' restant'+(a.joursRestants>1?"s":"")+'.</b> Choisissez une formule pour que votre boutique reste en ligne.</div><a class="btn or petit" href="#abonnement">Voir les formules</a></div>';
+  if(a.statut==="actif"&&a.joursRestants<=5)return '<div class="ruban essai anim"><div>⏰ Votre formule <b>'+esc(a.nomFormule)+'</b> expire le <b>'+dateLongue(a.fin)+'</b>.</div><a class="btn or petit" href="#abonnement">Renouveler</a></div>';
+  if(a.statut==="suspendu")return '<div class="ruban expire anim"><div>⚠ <b>Abonnement suspendu.</b> Votre boutique est fermée au public. Contactez JA TERANGA BUSINESS.</div></div>';
+  if(!a.actif)return '<div class="ruban expire anim"><div>⚠ <b>Abonnement expiré'+(a.fin?' depuis le '+dateLongue(a.fin):'')+'.</b> Votre boutique est en pause : vos clientes ne peuvent plus commander. Vos produits et commandes sont conservés.</div><a class="btn petit" href="#abonnement">Renouveler</a></div>';
+  return "";
+}
+/* ---------- Accueil ---------- */
+function vAccueil(){
+  const s=M.stats,b=M.boutique,u=urlBoutique();
+  const msg="Découvrez ma boutique en ligne "+b.nom+" 🛍️ Commandez et payez par Wave ou Orange Money : "+u;
+  const etapes=[[b.logo,"Ajouter votre logo","#reglages"],[s.produits>0,"Ajouter votre premier produit","#produits"],[b.wave.lien||b.om.lien,"Ajouter votre lien de paiement Wave ou Orange Money","#reglages"],[b.description,"Écrire la description de la boutique","#reglages"]];
+  const restantes=etapes.filter(e=>!e[0]);
+  $("#contenu").innerHTML=ruban()+(location.hash==="#bienvenue"?'<div class="ok anim">🎉 <b>Bienvenue '+esc(M.vendeuse.prenom)+' !</b> Votre boutique est créée. Votre essai gratuit de '+M.plateforme.essaiJours+' jours (fonctionnalités BUSINESS) commence maintenant.</div>':'')+
+  '<div class="stats">'+[["Commandes à vérifier",s.aVerifier],["Ventes ce mois",s.caMois==null?'<span class="verrou">🔒 BUSINESS</span>':fcfa(s.caMois)],["Commandes",s.commandes],["Visites",s.vues]].map((x,i)=>'<div class="stat anim" style="animation-delay:'+i*.08+'s"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("")+'</div>'+
+  '<div class="carte anim bloc"><h3 style="margin:0">🔗 Le lien de votre boutique</h3><div class="lien-b"><code>'+esc(u)+'</code><button class="btn petit" id="copier">Copier</button></div>'+
+  '<div class="actions"><a class="btn petit" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">Partager sur WhatsApp</a><button class="btn sec petit" id="partager">Autres applis</button><a class="btn sec petit" href="/b/'+esc(b.slug)+'" target="_blank" rel="noopener">Ouvrir</a></div></div>'+
+  (restantes.length?'<div class="carte anim bloc"><h3>✨ Pour bien démarrer</h3>'+etapes.map(e=>'<a href="'+e[2]+'" style="display:flex;gap:10px;align-items:center;padding:8px 0;text-decoration:none;color:inherit;border-bottom:1px dashed var(--bord)"><span style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;'+(e[0]?'background:#dcfce7;color:#166534">✓':'background:#f1f5f2;color:#64748b">•')+'</span><span style="'+(e[0]?'text-decoration:line-through;color:#94a3b8':'')+'">'+e[1]+'</span></a>').join("")+'</div>':'')+
+  '<div class="carte anim bloc" id="install-carte"><h3>📱 Installer l\'application</h3><p style="margin:0 0 10px;color:var(--gris)">Mettez JA TERANGA BUSINESS sur l\'écran d\'accueil de votre téléphone.</p><button class="btn petit" id="installer">Installer</button><p id="install-ios" class="cache" style="font-size:.88rem;color:var(--gris);margin:10px 0 0">Sur iPhone : touchez <b>Partager</b> ⬆️ puis <b>« Sur l\'écran d\'accueil »</b>.</p></div>'+
+  '<button class="btn sec petit" id="deco" style="margin-top:6px">Se déconnecter</button>';
+  document.querySelectorAll(".stat b").forEach(el=>{const t=el.textContent,m=t.match(/^(\d[\d\s]*\d|\d)(.*)$/);if(!m||el.querySelector("span"))return;const fin=+m[1].replace(/\D/g,"");if(!fin)return;const suf=m[2];const t0=performance.now();const pas=n=>{const k=Math.min(1,(n-t0)/900),v=Math.round(fin*(1-Math.pow(1-k,3)));el.textContent=String(v).replace(/\B(?=(\d{3})+(?!\d))/g," ")+suf;if(k<1)requestAnimationFrame(pas)};requestAnimationFrame(pas)});
+  $("#copier").onclick=()=>{navigator.clipboard.writeText(u).then(()=>toast("Lien copié ✓"))};
+  $("#partager").onclick=()=>{if(navigator.share)navigator.share({title:b.nom,text:msg,url:u}).catch(()=>{});else{navigator.clipboard.writeText(msg);toast("Message copié")}};
+  $("#deco").onclick=async()=>{await api("POST","/api/deconnexion");location.hash="";location.reload()};
+  if(matchMedia("(display-mode: standalone)").matches)$("#install-carte").remove();
+  else $("#installer").onclick=async()=>{if(invite){invite.prompt();await invite.userChoice;invite=null}else $("#install-ios").classList.remove("cache")};
+}
+let invite;addEventListener("beforeinstallprompt",e=>{e.preventDefault();invite=e});
+
+/* ---------- Produits ---------- */
+function vProduits(){
+  const ps=M.boutique.produits;
+  const dr=M.boutique.abonnement.droits;
+  $("#contenu").innerHTML=ruban()+'<h2 class="sec">Mes produits ('+ps.length+(dr?' / '+dr.produits:'')+')<button class="btn petit" id="ajout">+ Ajouter</button></h2>'+
+  (dr&&ps.length>dr.produits?'<div class="info">Votre formule affiche '+dr.produits+' produits sur votre boutique. Les suivants sont masqués aux clientes. <a href="#abonnement">Changer de formule</a></div>':'')+
+  (ps.length?'<div class="liste-p">'+ps.map((p,i)=>'<div class="lp anim" style="animation-delay:'+Math.min(i,10)*.05+'s" data-id="'+p.id+'"><div class="ph" style="background-image:url(\''+esc(p.photos[0]||"/icones/vide.png")+'\')"></div><div class="t"><b>'+esc(p.nom)+'</b><small>'+fcfa(p.prix)+' · '+DISPO[p.statut]+(p.visible===false?' · <span style="color:var(--rouge)">masqué</span>':'')+'</small></div><span style="color:var(--gris)">›</span></div>').join("")+'</div>'
+  :'<div class="vide anim"><div style="font-size:2.6rem">📸</div><h3>Ajoutez votre premier produit</h3><p>Une photo, un nom, un prix : c\'est tout.</p><button class="btn" id="ajout2">+ Ajouter un produit</button></div>');
+  $("#ajout").onclick=()=>{if(!dr){toast("Abonnement inactif : renouvelez-le");location.hash="#abonnement";return}if(ps.length>=dr.produits){toast("Limite de "+dr.produits+" produits atteinte pour votre formule");location.hash="#abonnement";return}ouvrirProduit()};const a2=$("#ajout2");if(a2)a2.onclick=()=>ouvrirProduit();
+  document.querySelectorAll(".lp").forEach(el=>el.onclick=()=>ouvrirProduit(ps.find(p=>p.id===el.dataset.id)));
+}
+let edition=null,photos=[];
+function ouvrirProduit(p){
+  edition=p||null;photos=p?[...p.photos]:[];const f=$("#f-produit");f.reset();
+  $("#dlgp-titre").textContent=p?"Modifier le produit":"Nouveau produit";$("#p-err").classList.add("cache");$("#p-suppr").classList.toggle("cache",!p);
+  if(p){f.nom.value=p.nom;f.prix.value=p.prix;f.prixBarre.value=p.prixBarre||"";f.categorie.value=p.categorie||"";f.statut.value=p.statut;f.description.value=p.description||"";f.visible.checked=p.visible!==false}
+  $("#cats").innerHTML=[...new Set(M.boutique.produits.map(x=>x.categorie).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join("");
+  const promo=!!(M.boutique.abonnement.droits||{}).promos;f.prixBarre.disabled=!promo;$("#p-promo").innerHTML=promo?"Affiché barré.":'<span class="verrou">🔒 Prix barrés : formule BUSINESS ou PREMIUM</span>';
+  if(photos.length>maxPhotos())photos=photos.slice(0,maxPhotos());
+  dessinerPhotos();$("#dlg-p").showModal();
+}
+function maxPhotos(){const d=M.boutique.abonnement.droits;return d?d.photos:3}
+function dessinerPhotos(){
+  $("#p-photos-lim").textContent="Photos ("+maxPhotos()+" maximum avec votre formule)";
+  $("#p-photos").innerHTML=photos.map((u,i)=>'<div class="ph" style="background-image:url(\''+u+'\')"><button type="button" data-i="'+i+'">×</button></div>').join("")+(photos.length<maxPhotos()?'<label class="aj">📷<br>Ajouter<input type="file" accept="image/*" multiple hidden id="p-fichier"></label>':'');
+  $("#p-photos").querySelectorAll("button").forEach(b=>b.onclick=()=>{photos.splice(+b.dataset.i,1);dessinerPhotos()});
+  const fi=$("#p-fichier");if(fi)fi.onchange=async()=>{for(const f of[...fi.files].slice(0,maxPhotos()-photos.length)){try{photos.push(await compresser(f,1400))}catch{toast("Image illisible")}}dessinerPhotos()};
+}
+function compresser(fichier,max){return new Promise((ok,ko)=>{const img=new Image(),u=URL.createObjectURL(fichier);img.onload=()=>{const r=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.84))};img.onerror=ko;img.src=u})}
+$("#f-produit").onsubmit=async e=>{
+  e.preventDefault();const f=e.target,b=$("#p-ok");b.disabled=true;b.textContent="Enregistrement…";
+  const corps={nom:f.nom.value,prix:f.prix.value,prixBarre:f.prixBarre.value,categorie:f.categorie.value,statut:f.statut.value,description:f.description.value,visible:f.visible.checked,photos};
+  try{const j=await api(edition?"PUT":"POST","/api/v/produits"+(edition?"/"+edition.id:""),corps);
+    if(edition)M.boutique.produits[M.boutique.produits.findIndex(x=>x.id===edition.id)]=j.produit;else{M.boutique.produits.unshift(j.produit);M.stats.produits++}
+    $("#dlg-p").close();toast(edition?"Produit modifié ✓":"Produit ajouté ✓");vProduits();
+  }catch(x){$("#p-err").textContent=x.message;$("#p-err").classList.remove("cache");$("#dlg-p .dlg-corps").scrollTop=0}
+  finally{b.disabled=false;b.textContent="Enregistrer"}
+};
+$("#p-suppr").onclick=async()=>{if(!edition||!confirm("Supprimer « "+edition.nom+" » ?"))return;try{await api("DELETE","/api/v/produits/"+edition.id);M.boutique.produits=M.boutique.produits.filter(x=>x.id!==edition.id);M.stats.produits--;$("#dlg-p").close();toast("Produit supprimé");vProduits()}catch(x){toast(x.message)}};
+
+/* ---------- Commandes ---------- */
+async function vCommandes(){
+  $("#contenu").innerHTML='<div class="chargement">Chargement…</div>';
+  try{CMDS=(await api("GET","/api/v/commandes")).commandes}catch(x){$("#contenu").innerHTML='<div class="erreur">'+esc(x.message)+'</div>';return}
+  dessinerCommandes();
+}
+function dessinerCommandes(){
+  const n=k=>CMDS.filter(c=>!k||c.statut===k).length;
+  const liste=CMDS.filter(c=>!filtre||c.statut===filtre);
+  $("#contenu").innerHTML=ruban()+'<h2 class="sec">Commandes<span class="actions">'+((M.boutique.abonnement.droits||{}).export?'<a class="btn sec petit" href="/api/v/commandes.csv">⬇ Export Excel</a>':'')+'<button class="btn sec petit" id="rafr">↻ Actualiser</button></span></h2>'+
+  '<div class="info" style="font-size:.85rem">Vérifiez toujours dans votre application Wave ou Orange Money que l\'argent est bien arrivé avant de cliquer « Paiement reçu ». La cliente voit la confirmation seulement après.</div>'+
+  '<div class="filtres">'+[["a_verifier","À vérifier"],["paiement_recu","Payées"],["expediee","Expédiées"],["livree","Livrées"],["annulee","Annulées"],["","Toutes"]].map(x=>'<button data-f="'+x[0]+'" class="'+(filtre===x[0]?"on":"")+'">'+x[1]+' ('+n(x[0])+')</button>').join("")+'</div>'+
+  (liste.length?liste.map((c,i)=>{const t=intl(c.client.telephone);return '<div class="cmd anim" style="animation-delay:'+Math.min(i,8)*.05+'s"><div class="l1"><b>'+esc(c.numero)+'</b><span class="puce p-'+c.statut+'">'+STATUTS[c.statut]+'</span></div>'+
+    '<div class="det"><div>👤 <b>'+esc(c.client.prenom+" "+c.client.nom)+'</b> · <a href="tel:+'+t+'">'+esc(c.client.telephone)+'</a></div><div>📍 '+esc(c.client.adresse)+'</div>'+(c.client.note?'<div>📝 '+esc(c.client.note)+'</div>':'')+
+    '<div>🛍️ '+c.articles.map(a=>a.qte+" × "+esc(a.nom)).join(", ")+'</div><div>💰 <b>'+fcfa(c.total)+'</b> par '+esc(c.mode)+' · <span style="color:var(--gris)">'+dateFr(c.date)+'</span></div>'+(c.payeAuto?'<div style="color:#03506f;font-weight:700">⚡ Payé via Wave — confirmé automatiquement'+(c.payeAuto.transaction?' (trans. '+esc(c.payeAuto.transaction)+')':'')+'</div>':c.waveSession&&c.statut==="a_verifier"?'<div style="color:#8a5a00">⚡ Paiement Wave automatique en attente (pas encore payé)</div>':'')+'</div>'+
+    '<div class="boutons">'+(c.statut==="a_verifier"?'<button class="btn petit" data-s="paiement_recu" data-id="'+c.id+'">✓ Paiement reçu</button>':'')+(c.statut==="paiement_recu"?'<button class="btn petit" data-s="expediee" data-id="'+c.id+'">🚚 Expédiée</button>':'')+(c.statut==="expediee"?'<button class="btn petit" data-s="livree" data-id="'+c.id+'">📦 Livrée</button>':'')+
+    '<a class="btn sec petit" style="color:#128C7E" target="_blank" rel="noopener" href="https://wa.me/'+t+'?text='+encodeURIComponent("Bonjour "+c.client.prenom+", c'est "+M.boutique.nom+" pour votre commande "+c.numero+" ("+fcfa(c.total)+").")+'">WhatsApp</a><a class="btn sec petit" href="tel:+'+t+'">Appeler</a>'+
+    (c.statut==="a_verifier"?'<button class="btn danger petit" data-s="annulee" data-id="'+c.id+'">Annuler</button>':'')+(["annulee","livree"].includes(c.statut)?'<button class="btn danger petit" data-del="'+c.id+'">Supprimer</button>':'')+'</div></div>'}).join("")
+  :'<div class="vide">'+(CMDS.length?"Aucune commande dans cette catégorie.":"Pas encore de commande. Partagez le lien de votre boutique ! 🚀")+'</div>');
+  $("#rafr").onclick=vCommandes;
+  document.querySelectorAll(".filtres button").forEach(b=>b.onclick=()=>{filtre=b.dataset.f;dessinerCommandes()});
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=async()=>{
+    const s=b.dataset.s;if(s==="paiement_recu"&&!confirm("Avez-vous bien vérifié dans votre application que l'argent est arrivé ?"))return;if(s==="annulee"&&!confirm("Annuler cette commande ?"))return;
+    try{await api("PATCH","/api/v/commandes/"+b.dataset.id,{statut:s});const c=CMDS.find(x=>x.id===b.dataset.id);if(c.statut==="a_verifier")M.stats.aVerifier--;c.statut=s;entete();toast("Commande mise à jour ✓");dessinerCommandes()}catch(x){toast(x.message)}});
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer définitivement cette commande ?"))return;try{await api("DELETE","/api/v/commandes/"+b.dataset.del);CMDS=CMDS.filter(x=>x.id!==b.dataset.del);dessinerCommandes()}catch(x){toast(x.message)}});
+}
+
+/* ---------- Réglages ---------- */
+const PALETTE=["#0E9F6E","#08251D","#B78B45","#E11D48","#DB2777","#9333EA","#2563EB","#0891B2","#EA580C","#111827"];
+function vReglages(){
+  const b=M.boutique;
+  $("#contenu").innerHTML='<h2 class="sec">Réglages de la boutique</h2><form id="f-reg">'+
+  '<div class="carte bloc anim"><h3>🏪 Identité</h3><div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><div id="r-logo" style="width:76px;height:76px;border-radius:50%;background:#eef0ee center/cover;flex:none;display:grid;place-items:center;font-weight:800;font-size:1.6rem;color:#94a3b8"></div><div class="actions"><label class="btn sec petit">📷 Changer le logo<input type="file" accept="image/*" hidden id="r-fichier"></label><button type="button" class="btn danger petit" id="r-sans">Retirer</button></div></div>'+
+  '<label class="champ"><span>Nom de la boutique</span><input type="text" name="nom" maxlength="60" required></label>'+
+  '<label class="champ"><span>Adresse (lien)</span><div class="prefixe"><span>'+esc(location.host)+'/b/</span><input type="text" name="slug" maxlength="40" required></div><small>Attention : si vous la changez, l\'ancien lien ne marchera plus.</small></label>'+
+  '<label class="champ"><span>Slogan</span><input type="text" name="slogan" maxlength="100" placeholder="Ex. Soins naturels livrés chez vous"></label>'+
+  '<label class="champ"><span>Description</span><textarea name="description" maxlength="1200"></textarea></label>'+
+  '<label class="champ"><span>Ville</span><input type="text" name="ville" maxlength="60" placeholder="Dakar"></label>'+
+  '<span style="font-size:.85rem;font-weight:600;display:block;margin-bottom:6px">Couleur de la boutique</span><div class="couleurs" id="r-couleurs"></div><input type="color" name="couleur" style="width:60px;height:36px;border:0;background:none"></div>'+
+  '<div class="carte bloc anim"><h3>💳 Paiement des clientes</h3>'+
+  '<label class="champ"><span>Numéro qui reçoit l\'argent</span><input type="tel" name="numeroPaiement"></label><label class="champ"><span>Nom du titulaire</span><input type="text" name="titulaire" maxlength="80"></label>'+
+  '<label class="interrupteur"><input type="checkbox" name="waveActif"> Accepter Wave</label><label class="champ"><span>Lien de paiement Wave (facultatif)</span><input type="url" name="waveLien" placeholder="https://pay.wave.com/m/…"><small>Application Wave → votre QR code → Partager. Avec un lien Wave Business, le montant est pré-rempli.</small></label>'+
+  '<label class="interrupteur"><input type="checkbox" name="omActif"> Accepter Orange Money</label><label class="champ"><span>Lien de paiement Orange Money (facultatif)</span><input type="url" name="omLien" placeholder="https://…"></label></div>'+
+  '<div class="carte bloc anim"><h3>📞 Contact et livraison</h3><label class="champ"><span>WhatsApp des clientes</span><input type="tel" name="whatsapp"></label>'+
+  '<label class="champ"><span>Conditions de livraison</span><textarea name="livraison" maxlength="600" placeholder="Ex. Livraison partout au Sénégal. Dakar : 1 500 FCFA, 24 h. Régions : selon la zone."></textarea></label></div>'+
+  '<div class="carte bloc anim"><h3>🔔 Alertes commandes</h3><label class="interrupteur"><input type="checkbox" name="alertesEmail"> Recevoir un e-mail à chaque commande</label><label class="champ"><span>E-mail des alertes</span><input type="email" name="emailAlertes" placeholder="Ex. awa.diop@gmail.com"></label><button type="button" class="btn sec petit" id="r-test">Envoyer un e-mail de test</button><p style="font-size:.82rem;color:var(--gris);margin:8px 0 0">La première fois, vous recevrez un e-mail « Activate FormSubmit » : ouvrez-le et cliquez « Activate Form » pour recevoir les commandes.</p></div>'+
+  '<div style="position:sticky;bottom:84px;z-index:5"><button class="btn" style="width:100%" type="submit">Enregistrer les réglages</button></div></form>'+
+  '<div class="carte bloc anim" id="wave-auto" style="margin-top:16px"></div>'+
+  '<div class="carte bloc" style="margin-top:16px"><h3>🔒 Mot de passe</h3><form id="f-mdp"><label class="champ"><span>Mot de passe actuel</span><input type="password" name="ancien" required autocomplete="current-password"></label><label class="champ"><span>Nouveau mot de passe</span><input type="password" name="nouveau" required minlength="8" autocomplete="new-password"></label><button class="btn sec petit">Changer</button></form></div>';
+  const f=$("#f-reg");let logo;
+  for(const k of["nom","slug","slogan","description","ville","couleur","numeroPaiement","titulaire","whatsapp","livraison","emailAlertes"])f[k].value=b[k]||"";
+  f.waveActif.checked=b.wave.actif;f.waveLien.value=b.wave.lien||"";f.omActif.checked=b.om.actif;f.omLien.value=b.om.lien||"";f.alertesEmail.checked=b.alertesEmail!==false;
+  const dLogo=()=>{const u=logo===""?"":logo||b.logo;$("#r-logo").style.backgroundImage=u?"url('"+u+"')":"";$("#r-logo").textContent=u?"":(b.nom[0]||"?").toUpperCase()};dLogo();
+  $("#r-fichier").onchange=async e=>{try{logo=await compresser(e.target.files[0],600);dLogo()}catch{toast("Image illisible")}};
+  $("#r-sans").onclick=()=>{logo="";dLogo()};
+  const dCoul=()=>{$("#r-couleurs").innerHTML=PALETTE.map(c=>'<button type="button" style="background:'+c+'" class="'+(f.couleur.value.toLowerCase()===c.toLowerCase()?"on":"")+'" data-c="'+c+'"></button>').join("");$("#r-couleurs").querySelectorAll("button").forEach(x=>x.onclick=()=>{f.couleur.value=x.dataset.c;dCoul()})};dCoul();f.couleur.oninput=dCoul;
+  f.onsubmit=async e=>{e.preventDefault();const bt=f.querySelector("[type=submit]");bt.disabled=true;
+    const c={nom:f.nom.value,slug:f.slug.value,slogan:f.slogan.value,description:f.description.value,ville:f.ville.value,couleur:f.couleur.value,numeroPaiement:f.numeroPaiement.value,titulaire:f.titulaire.value,whatsapp:f.whatsapp.value,livraison:f.livraison.value,emailAlertes:f.emailAlertes.value,alertesEmail:f.alertesEmail.checked,wave:{actif:f.waveActif.checked,lien:f.waveLien.value},om:{actif:f.omActif.checked,lien:f.omLien.value}};
+    if(logo!==undefined)c.logo=logo;
+    if(!c.wave.actif&&!c.om.actif){toast("Activez au moins Wave ou Orange Money");bt.disabled=false;return}
+    try{const j=await api("PUT","/api/v/boutique",c);M.boutique=j.boutique;logo=undefined;entete();toast("Réglages enregistrés ✓");if((c.wave.lien&&!j.boutique.wave.lien)||(c.om.lien&&!j.boutique.om.lien))toast("Un lien a été refusé : il doit commencer par https://")}catch(x){toast(x.message)}finally{bt.disabled=false}};
+  $("#r-test").onclick=async e=>{const bt=e.target;bt.disabled=true;bt.textContent="Envoi… (jusqu'à 1 minute)";try{const j=await api("POST","/api/v/test-email");alert(j.message)}catch(x){alert(x.message)}finally{bt.disabled=false;bt.textContent="Envoyer un e-mail de test"}};
+  dessinerWaveAuto();
+  $("#f-mdp").onsubmit=async e=>{e.preventDefault();try{await api("PUT","/api/v/mot-de-passe",Object.fromEntries(new FormData(e.target)));e.target.reset();toast("Mot de passe changé ✓")}catch(x){toast(x.message)}};
+}
+
+/* ---------- Paiement Wave automatique (clé API de la vendeuse) ---------- */
+function dessinerWaveAuto(){
+  const w=M.boutique.waveAuto||{},z=$("#wave-auto");if(!z)return;
+  const url=(w.urlWebhook||"").startsWith("/")?location.origin+w.urlWebhook:w.urlWebhook;
+  z.innerHTML='<h3>⚡ Paiement Wave automatique <span class="puce '+(w.actif&&w.configuree?'p-paiement_recu">Activé':'p-annulee">Désactivé')+'</span></h3>'+
+  '<p style="margin:0 0 10px;color:#334155;font-size:.92rem">Vos clientes paient par Wave, l\'argent arrive <b>directement sur votre compte Wave Business</b> et la commande passe <b>toute seule</b> en « ✓ Paiement reçu » dès que Wave confirme. Vous n\'avez plus rien à vérifier.</p>'+
+  '<details style="margin-bottom:12px"><summary style="font-weight:700;cursor:pointer">Comment obtenir ma clé Wave ?</summary><ol style="font-size:.9rem;padding-left:18px;color:#334155"><li>Il faut un compte <b>Wave Business</b> (gratuit).</li><li>Sur un ordinateur, ouvrez <b>business.wave.com</b> et connectez-vous.</li><li>Menu <b>Développeurs</b> → <b>Clés API</b> → <b>Créer une clé</b> → cochez <b>Checkout API</b>.</li><li>Copiez la clé (<code>wave_sn_prod_…</code>) : Wave ne la montre qu\'<b>une seule fois</b>. Collez-la ci-dessous.</li><li>Facultatif : <b>Développeurs → Webhooks</b>, adresse <code style="word-break:break-all">'+esc(url)+'</code>, événement <b>checkout.session.completed</b>, sécurité <b>Signing secret</b>. Collez le secret ci-dessous.</li></ol><p style="font-size:.85rem;color:#8a5a00;background:#fff8e1;border-radius:10px;padding:8px 10px">🔒 Ne donnez jamais cette clé à personne. Elle est chiffrée chez JA TERANGA BUSINESS et n\'est jamais réaffichée.</p></details>'+
+  '<form id="f-wave"><label class="champ"><span>Clé API Wave'+(w.configuree?' (enregistrée '+esc(w.cleFin)+')':'')+'</span><input type="password" name="cle" autocomplete="off" placeholder="'+(w.configuree?"Laisser vide pour garder la clé actuelle":"wave_sn_prod_…")+'"></label>'+
+  '<label class="champ"><span>Secret du webhook (facultatif)'+(w.webhook?' — enregistré':'')+'</span><input type="password" name="webhook" autocomplete="off" placeholder="wave_sn_WHS_…"></label>'+
+  '<label class="interrupteur"><input type="checkbox" name="actif" '+(w.actif?"checked":"")+'> Activer le paiement Wave automatique</label>'+
+  '<div class="actions"><button class="btn petit">Enregistrer et vérifier</button>'+(w.configuree?'<button type="button" class="btn danger petit" id="w-suppr">Effacer la clé</button>':'')+'</div></form>'+
+  '<p style="font-size:.8rem;color:var(--gris);margin:10px 0 0">Orange Money reste en vérification manuelle : l\'API marchande Orange Money demande un contrat avec Sonatel.</p>';
+  $("#f-wave").onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button.btn");b.disabled=true;b.textContent="Vérification auprès de Wave…";
+    try{const j=await api("PUT","/api/v/wave-auto",{cle:f.cle.value,webhook:f.webhook.value,actif:f.actif.checked});M.boutique.waveAuto=j.boutique.waveAuto;toast(j.message||"Enregistré ✓");if(f.actif.checked&&!j.boutique.waveAuto.configuree)toast("Collez d'abord votre clé API Wave");dessinerWaveAuto()}
+    catch(x){toast(x.message);b.disabled=false;b.textContent="Enregistrer et vérifier"}};
+  const sp=$("#w-suppr");if(sp)sp.onclick=async()=>{if(!confirm("Effacer la clé et désactiver le paiement Wave automatique ?"))return;try{const j=await api("PUT","/api/v/wave-auto",{supprimer:true});M.boutique.waveAuto=j.boutique.waveAuto;toast(j.message);dessinerWaveAuto()}catch(x){toast(x.message)}};
+}
+
+/* ---------- Abonnement ---------- */
+const MODES={wave:{nom:"Wave",logo:'<img class="lg2" src="/icones/logo-wave.png" alt="Wave">'},om:{nom:"Orange Money",logo:'<img class="lg2" src="/icones/logo-orange-money.png" alt="Orange Money">'},manuel:{nom:"Manuel"}};
+const STATUT_PAY={en_attente:"⏳ En vérification",accepte:"✓ Accepté",refuse:"✕ Refusé",annule:"Annulé"};
+function avantages(f){
+  return [[true,(f.produits>=1000?"Jusqu'à 1 000":"Jusqu'à "+f.produits)+" produits"],[true,f.photos+" photos par produit"],[true,"Commandes illimitées"],[true,"Paiement clientes Wave & Orange Money"],[true,"Alertes e-mail à chaque commande"],
+    [f.promos,"Prix barrés (promotions)"],[f.stats,"Statistiques des ventes"],[f.export,"Export des commandes (Excel)"],[f.sansMention,"Sans mention « créée avec JA TERANGA BUSINESS »"]];
+}
+let choix=null,modeChoisi=null,manuelW=false,minAW=null;
+const CLE_AW="jt-abo-wave";
+(function(){const q=new URLSearchParams(location.search).get("abo");if(q&&/^[a-f0-9]{8,40}$/.test(q)){const a=JSON.parse(localStorage.getItem(CLE_AW)||"null");localStorage.setItem(CLE_AW,JSON.stringify({id:q,t:a&&a.id===q?a.t:Date.now(),f:a&&a.f||""}));history.replaceState(null,"","/app"+location.hash)}})();
+function aboWaveEnCours(){try{const a=JSON.parse(localStorage.getItem(CLE_AW)||"null");if(a&&Date.now()-a.t<45*60000)return a;localStorage.removeItem(CLE_AW)}catch{}return null}
+function suivreAboWave(){clearInterval(minAW);verifierAboWave();minAW=setInterval(()=>{if(!document.hidden)verifierAboWave()},5000)}
+async function verifierAboWave(manuel){const a=aboWaveEnCours();if(!a){clearInterval(minAW);return}
+  try{const j=await api("POST","/api/v/abonnement/wave/verifier",{id:a.id});
+    if(j.statut==="accepte"){localStorage.removeItem(CLE_AW);clearInterval(minAW);choix=null;modeChoisi=null;await rafraichir();vAbonnement();scrollTo(0,0);bravo(j.paiement)}
+    else if(j.statut==="wave_expire"){localStorage.removeItem(CLE_AW);clearInterval(minAW);toast("Le paiement Wave n'a pas été effectué (lien expiré).");vAbonnement()}
+    else if(j.statut==="en_attente"){localStorage.removeItem(CLE_AW);clearInterval(minAW);await rafraichir();vAbonnement()}
+    else if(manuel)toast("Wave n'a pas encore confirmé le paiement. Patientez quelques secondes.")}
+  catch(x){if(manuel)toast(x.message)}}
+function bravo(pay){const d=document.createElement("div");d.className="bravo";d.innerHTML='<div class="bravo-c"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40"/><path d="M25 43l11 11 23-24"/></svg><h3>Formule '+esc(pay.nomFormule)+' activée !</h3><p>Paiement Wave de '+fcfa(pay.montant)+' confirmé.<br>Valable jusqu\'au <b>'+dateLongue(pay.activation&&pay.activation.fin)+'</b>.</p><button class="btn">Super !</button></div>';document.body.appendChild(d);d.querySelector("button").onclick=()=>d.remove();setTimeout(()=>d.remove&&d.remove(),9000)}
+function vAbonnement(){
+  const a=M.boutique.abonnement,pl=M.plateforme,att=M.paiements.find(x=>x.statut==="en_attente");
+  const total=a.debut&&a.fin?(new Date(a.fin)-new Date(a.debut)):0,reste=a.fin?Math.max(0,new Date(a.fin)-Date.now()):0;
+  let h='<h2 class="sec">Mon abonnement</h2>'+
+  '<div class="carte bloc anim"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><small style="color:var(--gris);font-weight:600">Formule actuelle</small><div style="font-size:1.4rem;font-weight:800">'+esc(a.nomFormule)+'</div></div><span class="puce p-'+a.statut+'">'+({essai:"Essai gratuit",actif:"Actif",expire:"Expiré",suspendu:"Suspendu"})[a.statut]+'</span></div>'+
+  '<div class="etat-abo"><div><small>Activé le</small><b>'+dateLongue(a.debut)+'</b></div><div><small>'+(a.actif?"Expire le":"Expiré le")+'</small><b>'+dateLongue(a.fin)+'</b></div><div><small>Jours restants</small><b>'+a.joursRestants+'</b></div></div>'+
+  (a.actif&&total?'<div class="barre"><i style="width:'+Math.min(100,Math.round(reste/total*100))+'%"></i></div>':'')+
+  (a.statut==="suspendu"?'<p class="erreur" style="margin:12px 0 0">Votre abonnement a été suspendu par l\'administration. Contactez JA TERANGA BUSINESS.</p>':'')+'</div>';
+  const aw=aboWaveEnCours();
+  if(aw&&!att){
+    h+='<div class="carte bloc anim" id="abo-wave" style="border:2px solid #1DC8FF"><h3>⚡ Paiement Wave en cours</h3><div class="attente-w"><span class="sablier"></span><span>Dès que Wave confirme votre paiement, votre formule s\'active <b>automatiquement</b>. Cette page se met à jour toute seule.</span></div>'+
+    '<div class="actions" style="margin-top:10px"><button class="btn sec petit" id="aw-verif">↻ J\'ai payé, vérifier</button><button class="btn sec petit" id="aw-oubli">Je n\'ai pas payé</button></div></div>';
+  }
+  if(att){
+    h+='<div class="carte bloc anim" style="border:2px solid var(--or)"><h3>⏳ Paiement en cours de vérification</h3><p style="margin:0 0 10px">Votre demande <b>'+esc(att.code)+'</b> a bien été reçue. L\'administrateur vérifie la réception de votre paiement. Votre abonnement sera activé pour '+M.dureeJours+' jours dès la validation.</p>'+
+    '<div class="etat-abo"><div><small>Formule</small><b>'+esc(att.nomFormule)+'</b></div><div><small>Montant</small><b>'+fcfa(att.montant)+'</b></div><div><small>Moyen</small><b>'+MODES[att.mode].nom+'</b></div><div><small>Référence</small><b style="word-break:break-all">'+esc(att.reference)+'</b></div></div>'+
+    '<button class="btn danger petit" id="annuler" style="margin-top:10px">Annuler cette demande</button></div>';
+  }else if(a.statut!=="suspendu"){
+    h+='<h2 class="sec" style="margin-top:8px">'+(a.statut==="actif"?"Renouveler ou changer de formule":"Choisir une formule")+'</h2><div class="formules">'+M.formules.map((f,i)=>'<div class="formule anim'+(f.id==="business"?" vedette":"")+(choix===f.id?" choisie":"")+'" style="animation-delay:'+i*.08+'s">'+(f.id==="business"&&a.formule!==f.id?'<span class="ruban-f">Le plus choisi</span>':'')+(a.formule===f.id?'<span class="ruban-f" style="background:var(--or);color:var(--nuit)">Votre formule</span>':'')+
+      '<h3>'+f.nom+'</h3><div class="px">'+fcfa(f.prix).replace(" FCFA","")+' <small>FCFA / '+M.dureeJours+' jours</small></div><ul>'+avantages(f).map(x=>'<li class="'+(x[0]?"":"non")+'">'+x[1]+'</li>').join("")+'</ul><button class="btn'+(f.id==="business"?"":" sec")+'" data-f="'+f.id+'">'+(a.formule===f.id&&a.statut==="actif"?"Renouveler":"Choisir "+f.nom)+'</button></div>').join("")+'</div><div id="paiement-zone"></div>';
+  }
+  h+='<div class="carte bloc anim"><h3>🧾 Historique de mes paiements</h3>'+(M.paiements.length?'<div style="overflow:auto"><table class="histo"><tr><th>Date</th><th>Formule</th><th>Montant</th><th>Moyen / Réf.</th><th>Statut</th><th>Période</th></tr>'+M.paiements.map(x=>'<tr><td>'+dateCourte(x.creeLe)+'</td><td><b>'+esc(x.nomFormule)+'</b></td><td>'+fcfa(x.montant)+'</td><td>'+MODES[x.mode].nom+(x.auto?' <small style="color:#03506f;font-weight:700">⚡ auto</small>':'')+'<br><small style="word-break:break-all">'+esc(x.reference)+'</small></td><td><span class="puce p-'+x.statut+'">'+STATUT_PAY[x.statut]+'</span>'+(x.motifRefus?'<br><small style="color:var(--rouge)">'+esc(x.motifRefus)+'</small>':'')+'</td><td><small>'+(x.activation?dateCourte(x.activation.debut)+' → '+dateCourte(x.activation.fin):'—')+'</small></td></tr>').join("")+'</table></div>':'<p style="color:var(--gris);margin:0">Aucun paiement pour le moment.</p>')+'</div>';
+  $("#contenu").innerHTML=h;
+  if(aw&&!att){suivreAboWave();$("#aw-verif").onclick=()=>verifierAboWave(true);$("#aw-oubli").onclick=()=>{localStorage.removeItem(CLE_AW);clearInterval(minAW);vAbonnement()}}
+  const an=$("#annuler");if(an)an.onclick=async()=>{if(!confirm("Annuler cette demande ? Si vous avez déjà payé, ne l'annulez pas."))return;try{await api("POST","/api/v/abonnement/annuler",{id:att.id});await rafraichir();vAbonnement()}catch(x){toast(x.message)}};
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{choix=b.dataset.f;modeChoisi=null;document.querySelectorAll(".formule").forEach(x=>x.classList.toggle("choisie",x.contains(b)));zonePaiement();$("#paiement-zone").scrollIntoView({behavior:"smooth",block:"start"})});
+  if(choix&&!att&&$("#paiement-zone"))zonePaiement();
+}
+function zonePaiement(){
+  const f=M.formules.find(x=>x.id===choix),a=M.boutique.abonnement,pl=M.plateforme,z=$("#paiement-zone");if(!f||!z)return;
+  const dispo={wave:!!(pl.wave.numero||pl.wave.lien||pl.wave.auto),om:!!(pl.om.numero||pl.om.lien)};
+  let avert="";
+  if(a.statut==="actif"&&a.formule===f.id)avert='<div class="ok">Renouvellement : les '+M.dureeJours+' nouveaux jours commenceront après votre expiration actuelle ('+dateLongue(a.fin)+'). Vous ne perdez aucun jour.</div>';
+  else if(a.statut==="actif")avert='<div class="info">Changement de formule : <b>'+f.nom+'</b> démarrera dès la validation du paiement, pour '+M.dureeJours+' jours. Les jours restants de votre formule '+esc(a.nomFormule)+' ne sont pas reportés.</div>';
+  const conf=modeChoisi?pl[modeChoisi]:null;let lien=conf?conf.lien:"";
+  if(lien&&/pay\.wave\.com\/m\//.test(lien)){try{const u=new URL(lien);u.searchParams.set("amount",f.prix);lien=u.toString()}catch{}}
+  z.innerHTML='<div class="carte bloc anim"><h3>Paiement — formule '+f.nom+'</h3>'+avert+
+  '<div class="a-payer"><div style="opacity:.85">Montant exact à payer</div><div class="m">'+fcfa(f.prix)+'</div><div style="opacity:.85;font-size:.9rem">Formule '+f.nom+' · '+M.dureeJours+' jours à partir de l\'activation</div></div>'+
+  '<span style="font-size:.85rem;font-weight:700;display:block;margin-bottom:6px">1. Choisissez votre moyen de paiement</span><div class="modes-p">'+["wave","om"].map(m=>'<div class="mode-p'+(modeChoisi===m?" on":"")+(dispo[m]?"":" indispo")+'" data-m="'+m+'">'+MODES[m].logo+MODES[m].nom+(dispo[m]?"":" <small>(indisponible)</small>")+'</div>').join("")+'</div>'+
+  (modeChoisi==="wave"&&pl.wave.auto&&!manuelW?'<div class="wave-auto-abo"><a class="btn wave" id="payer-auto" href="#" style="width:100%">'+MODES.wave.logo+' Payer '+fcfa(f.prix)+' avec Wave</a>'+
+    '<p>⚡ <b>Activation automatique</b> : votre formule '+f.nom+' s\'active toute seule dès que Wave confirme le paiement. Pas de référence à recopier.</p>'+
+    ''+(pl.wave.numero||pl.wave.lien?'<button type="button" class="lienb" id="vers-manuel">J\'ai déjà payé par Wave → saisir la référence</button>':'')+'</div>':
+  conf?'<span style="font-size:.85rem;font-weight:700;display:block;margin-bottom:6px">2. Effectuez le paiement</span><div class="instr"><ol>'+
+    (lien?'<li><a class="btn '+(modeChoisi==="wave"?"wave":"om-b")+' gros-pay" href="'+esc(lien)+'" rel="noopener">'+MODES[modeChoisi].logo+' Payer '+fcfa(f.prix)+' avec '+MODES[modeChoisi].nom+'</a><small style="display:block;color:var(--gris);margin-top:6px">L\'application '+MODES[modeChoisi].nom+' s\'ouvre directement'+(modeChoisi==="wave"?' avec le montant déjà rempli':'')+'.</small>'+(conf.numero?'<small style="display:block;margin-top:8px">ou</small>':'')+'</li>':'')+
+    (conf.numero?'<li>Envoyez <b>'+fcfa(f.prix)+'</b> par '+MODES[modeChoisi].nom+' au <b>'+esc(conf.numero)+'</b>'+(pl.titulaire?' ('+esc(pl.titulaire)+')':'')+' <button type="button" class="btn sec petit" id="copier-num">Copier</button></li>':'')+
+    '<li>Ouvrez l\'historique de votre application '+MODES[modeChoisi].nom+' et copiez la <b>référence de transaction</b> (ID de la transaction).</li></ol></div>'+
+    '<span style="font-size:.85rem;font-weight:700;display:block;margin-bottom:6px">3. Transmettez votre référence</span><form id="f-demande"><label class="champ"><span>Référence de transaction *</span><input type="text" name="reference" required minlength="5" maxlength="60" placeholder="Ex. T_ABCD1234EFGH" autocomplete="off"></label>'+
+    '<label class="champ"><span>Numéro qui a payé *</span><input type="tel" name="numeroPayeur" required value="'+esc(M.vendeuse.telephone||"")+'"></label>'+
+    '<label class="interrupteur" style="font-weight:500"><input type="checkbox" required> J\'ai payé exactement '+fcfa(f.prix)+' par '+MODES[modeChoisi].nom+'.</label>'+
+    '<button class="btn" style="width:100%">Envoyer pour vérification</button><p style="font-size:.8rem;color:var(--gris);margin:8px 0 0;text-align:center">🔒 Votre abonnement est activé uniquement après vérification du paiement par l\'administrateur.</p></form>':'')+'</div>';
+  z.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{modeChoisi=x.dataset.m;manuelW=false;zonePaiement()});
+  const vm=$("#vers-manuel");if(vm)vm.onclick=()=>{manuelW=true;zonePaiement()};
+  const pa=$("#payer-auto");if(pa)pa.onclick=async e=>{e.preventDefault();if(pa.classList.contains("occupe"))return;pa.classList.add("occupe");pa.lastChild.textContent=" Connexion à Wave…";
+    try{const j=await api("POST","/api/v/abonnement/wave",{formule:f.id});localStorage.setItem(CLE_AW,JSON.stringify({id:j.id,t:Date.now(),f:f.nom}));location.href=j.lien}
+    catch(x){toast(x.message);pa.classList.remove("occupe");pa.lastChild.textContent=" Payer "+fcfa(f.prix)+" avec Wave"}};
+  const cp=$("#copier-num");if(cp)cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(conf.numero.replace(/\s/g,""));toast("Numéro copié")};
+  const fd=$("#f-demande");if(fd)fd.onsubmit=async e=>{e.preventDefault();const b=fd.querySelector("button.btn");b.disabled=true;b.textContent="Envoi…";
+    try{await api("POST","/api/v/abonnement/demande",{formule:f.id,mode:modeChoisi,reference:fd.reference.value,numeroPayeur:fd.numeroPayeur.value});choix=null;modeChoisi=null;await rafraichir();toast("Demande envoyée ✓");vAbonnement();scrollTo(0,0)}
+    catch(x){toast(x.message);b.disabled=false;b.textContent="Envoyer pour vérification"}};
+}
+async function rafraichir(){M=await api("GET","/api/v/moi");entete()}
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+if(location.hash==="#inscription"||location.hash==="#connexion"){ongletAuth(location.hash.slice(1))}
+charger();
+setInterval(async()=>{if(!M||document.hidden)return;try{const n=await api("GET","/api/v/moi");const avant=M.stats.aVerifier;const changeAbo=JSON.stringify(n.paiements.map(x=>x.statut))!==JSON.stringify(M.paiements.map(x=>x.statut));M.stats=n.stats;M.boutique.abonnement=n.boutique.abonnement;M.paiements=n.paiements;entete();if(changeAbo&&location.hash==="#abonnement"&&!choix)vAbonnement();if(n.stats.aVerifier>avant){toast("🛍️ Nouvelle commande !");if(location.hash==="#commandes")vCommandes()}}catch{}},45000);
+</script>
+</body>
+</html>

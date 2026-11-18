@@ -1,0 +1,21 @@
+{
+  "name": "JA TERANGA BUSINESS",
+  "short_name": "JA TERANGA",
+  "description": "Gérez votre boutique en ligne : produits, commandes, paiements Wave et Orange Money.",
+  "lang": "fr",
+  "start_url": "/app?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#062A20",
+  "theme_color": "#062A20",
+  "icons": [
+    { "src": "/icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icones/icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Commandes", "url": "/app#commandes" },
+    { "name": "Ajouter un produit", "url": "/app#produits" }
+  ]
+}
